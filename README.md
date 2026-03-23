@@ -68,8 +68,6 @@ composer install
 ### 3. Instalar dependencias Node
 
 ```bash
-npm install
-# o
 yarn install
 ```
 
@@ -102,9 +100,9 @@ php artisan migrate:fresh --seed  # Incluye datos de ejemplo
 ### 7. Compilar activos
 
 ```bash
-npm run build
+yarn build
 # o para desarrollo con watch
-npm run dev
+yarn dev
 ```
 
 ### 8. Iniciar servidor
@@ -308,54 +306,13 @@ php artisan make:test Unit/ReleaseModelTest --unit
 2. **SSL**: Instalar certificado SSL
 3. **Base de datos**: Crear base de datos en producción
 4. **Migraciones**: Ejecutar `php artisan migrate --force`
-5. **Compilar**: Ejecutar `npm run build`
+5. **Compilar**: Ejecutar `yarn build`
 6. **Cache**:
     ```bash
     php artisan config:cache
     php artisan route:cache
     php artisan view:cache
     ```
-
-### Con Docker (Laravel Sail)
-
-```bash
-# Iniciar contenedores
-./vendor/bin/sail up
-
-# Ejecutar migraciones
-./vendor/bin/sail artisan migrate
-
-# Detener contenedores
-./vendor/bin/sail down
-```
-
-## 🛠️ Comandos Útiles
-
-```bash
-# Crear modelo con migración y factory
-php artisan make:model Release -mf
-
-# Rotar logs
-php artisan logs:rotate
-
-# Limpiar cache
-php artisan cache:clear
-php artisan config:clear
-php artisan view:clear
-
-# Optimizar
-php artisan optimize
-php artisan optimize:clear
-
-# Tinker (REPL interactivo)
-php artisan tinker
-
-# Listar rutas
-php artisan route:list
-
-# Generar clave de aplicación
-php artisan key:generate
-```
 
 ## 📱 Características Responsive
 
@@ -405,23 +362,20 @@ El proyecto incluye soporte completo para dark mode:
 - Nombres de clases semánticas
 - Mobile-first approach
 
-## 🤝 Contribución
-
-Las contribuciones son bienvenidas. Por favor:
-
-1. Fork el proyecto
-2. Crea una rama (`git checkout -b feature/AmazingFeature`)
-3. Commit cambios (`git commit -m 'Add AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abre un Pull Request
-
 ## 📄 Licencia
 
-Este proyecto está bajo la Licencia MIT. Ver archivo `LICENSE` para más detalles.
+**LICENCIA PROPIETARIA** - Este proyecto es propiedad exclusiva de **Cruxys** y **Josue Cruz**.
+
+❌ **PROHIBIDO**: copiar, usar, distribuir o modificar sin autorización expresa y por escrito.
+
+Ver archivo `LICENSE` para los términos legales completos.
 
 ## 👨‍💼 Autor
 
-**Las Canciones de un Papá** - Un proyecto de música infantil en español
+**Josue Cruz** - Fundador y Desarrollador  
+**Cruxys** - Cruxys.dev
+
+**Las Canciones de un Papá** - Un proyecto de música infantil en español © 2026
 
 ## 📞 Soporte
 
