@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "wsl.exe",
+            "args": [
+                "/home/jicruz/.config/herd-lite/bin/php",
+                "/var/www/LasCancionesDeUnPapa/LasCancionesDeUnPapa/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}

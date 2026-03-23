@@ -1,0 +1,1 @@
+<img src="{{ asset('logo.png') }}" alt="Las Canciones de un Papa" {{ $attributes }} />
