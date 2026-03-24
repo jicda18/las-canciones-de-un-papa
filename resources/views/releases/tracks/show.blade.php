@@ -1,4 +1,4 @@
-<x-layouts::public :title="$track->title" :description="$track->description ?? 'Canción de ' . $release->title">
+<x-layouts::public :title="$track->title" :description="$track->description ?? 'Canción de ' . $release->title" :ogImage="$track->cover" ogType="MusicRecording">
     <section class="py-24 px-4 md:px-6 lg:px-8">
         <div class="max-w-4xl mx-auto">
             <!-- Breadcrumb Navigation -->
