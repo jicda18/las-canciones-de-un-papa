@@ -2,41 +2,7 @@
     <!-- Tracks List -->
     <div class="space-y-4">
         @forelse ($tracks as $track)
-            <div class="group cursor-pointer p-4 rounded-lg bg-white/50 dark:bg-brand-950/50 hover:bg-white/80 dark:hover:bg-brand-950/80 transition-colors border border-gray-200 dark:border-gray-700">
-                <div class="flex items-center gap-4">
-                    <!-- Cover Thumbnail -->
-                    <div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">
-                        <img
-                            src="{{ $track->release?->cover ?? asset('placeholder.png') }}"
-                            alt="{{ $track->title }}"
-                            class="w-full h-full object-cover"
-                        />
-                    </div>
-
-                    <!-- Track Info -->
-                    <div class="grow min-w-0">
-                        <h3 class="text-lg font-bold text-ink-900 dark:text-[#f0ede9] group-hover:text-[#E67E22] transition-colors truncate">
-                            {{ $track->title }}
-                        </h3>
-                        @if ($track->release)
-                            <p class="text-sm text-forest-500 dark:text-[#c5bfb5]">
-                                del álbum <span class="font-semibold">{{ $track->release->title }}</span>
-                            </p>
-                        @endif
-                        <p class="text-xs text-forest-500 dark:text-[#c5bfb5] mt-1">
-                            {{ $track->created_at->format('d M Y') }}
-                        </p>
-                    </div>
-
-                    <!-- Action Button -->
-                    <a
-                        href="@if($track->release) #releases/@endif"
-                        class="px-4 py-2 rounded-lg bg-[#E67E22] hover:bg-[#d97f1a] text-white text-sm font-semibold transition-colors shrink-0"
-                    >
-                        Escuchar
-                    </a>
-                </div>
-            </div>
+            <x-track-card :track="$track" />
         @empty
             <div class="text-center py-20">
                 <svg class="w-20 h-20 mx-auto text-[#E67E22]/30 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

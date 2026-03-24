@@ -50,64 +50,6 @@
             {{ $slot }}
         </main>
 
-            <!-- Footer -->
-        <footer class="bg-brand-700! dark:bg-brand-950 text-white py-12 px-4 md:px-6 lg:px-8 mt-20">
-            <div class="max-w-7xl mx-auto">
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-                    <!-- Brand -->
-                    <div class="space-y-4">
-                        <h3 class="text-2xl font-bold text-[#E67E22]">Las Canciones de un Papá</h3>
-                        <p class="text-sm text-white/60">Música que celebra la familia y la paternidad.</p>
-                    </div>
-
-                    <!-- Links -->
-                    {{-- <div class="space-y-4">
-                        <h4 class="font-bold">Navegación</h4>
-                        <ul class="space-y-2 text-sm text-white/70 hover:text-white">
-                            <li><a href="#releases" class="hover:text-[#E67E22] transition-colors">Lanzamientos</a></li>
-                            <li><a href="#" class="hover:text-[#E67E22] transition-colors">Sobre Nosotros</a></li>
-                            <li><a href="#" class="hover:text-[#E67E22] transition-colors">Contacto</a></li>
-                        </ul>
-                    </div> --}}
-
-                    <!-- Social -->
-                    <div class="space-y-4">
-                        <h4 class="font-bold">Social</h4>
-                        <ul class="space-y-2 text-sm text-white/70">
-                            <li><a href="#" class="hover:text-[#E67E22] transition-colors">Spotify</a></li>
-                            <li><a href="#" class="hover:text-[#E67E22] transition-colors">Apple Music</a></li>
-                            <li><a href="#" class="hover:text-[#E67E22] transition-colors">YouTube</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- Store -->
-                    <div class="space-y-4">
-                        <h4 class="font-bold">Tienda</h4>
-                        <ul class="space-y-2 text-sm text-white/70">
-                            <li><a href="#" class="hover:text-[#E67E22] transition-colors">Spotify</a></li>
-                            <li><a href="#" class="hover:text-[#E67E22] transition-colors">Apple Music</a></li>
-                            <li><a href="#" class="hover:text-[#E67E22] transition-colors">YouTube</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- Legal -->
-                    <div class="space-y-4">
-                        <h4 class="font-bold">Legal</h4>
-                        <ul class="space-y-2 text-sm text-white/70">
-                            <li><a href="#" class="hover:text-[#E67E22] transition-colors">Privacidad</a></li>
-                            <li><a href="#" class="hover:text-[#E67E22] transition-colors">Términos</a></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Divider -->
-                <div class="border-t border-white/20 pt-8">
-                    <div class="flex flex-col md:flex-row justify-between items-center text-sm text-white/60">
-                        <p>&copy; {{ now()->year }} Las Canciones de un Papá. Todos los derechos reservados.</p>
-                        <p>Hecho con <span class="text-[#E67E22]">♥</span> y tecnología</p>
-                    </div>
-                </div>
-            </div>
-        </footer>
+        <x-footer />
     </body>
 </html>

@@ -15,9 +15,9 @@
             />
             <!-- Overlay on Hover -->
             <div class="absolute inset-0 bg-linear-to-t from-brand-700/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                <button class="w-full py-3 rounded-xl bg-[#E67E22] hover:bg-[#d97f1a] text-white font-semibold text-lg transition-colors">
+                <a href="{{ route('releases.show', $release->slug) }}" class="w-full py-3 rounded-xl bg-[#E67E22] hover:bg-[#d97f1a] text-white font-semibold text-lg transition-colors text-center">
                     Más Info
-                </button>
+                </a>
             </div>
         </div>
 

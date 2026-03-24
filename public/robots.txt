@@ -1,2 +1,11 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /admin/*
+
+# Allow access to public content
+Allow: /
+
+# Sitemap reference
+Sitemap: /sitemap.xml
+
+

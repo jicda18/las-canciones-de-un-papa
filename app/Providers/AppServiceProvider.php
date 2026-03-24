@@ -2,11 +2,13 @@
 
 namespace App\Providers;
 
+use App\Models\Store;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\View\Factory;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,9 +23,10 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void
+    public function boot(Factory $view): void
     {
         $this->configureDefaults();
+        $this->shareViewData($view);
     }
 
     /**
@@ -46,5 +49,17 @@ class AppServiceProvider extends ServiceProvider
                 ->uncompromised()
             : null,
         );
+    }
+
+    /**
+     * Share global view data for footer and other components.
+     */
+    protected function shareViewData(Factory $view): void
+    {
+        $footerStores = Store::orderBy('position')->limit(4)->get();
+
+        $view->share([
+            'footerStores' => $footerStores,
+        ]);
     }
 }
