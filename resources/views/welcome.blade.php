@@ -1,9 +1,24 @@
 @php
     $releases = \App\Models\Release::latest('release_date')->take(8)->get();
     $stores = \App\Models\Store::orderBy('position')->get();
+    $schema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'MusicGroup',
+        'name' => 'Las Canciones de un Papá',
+        'url' => route('home'),
+        'logo' => asset('images/logo.png'),
+        'sameAs' => $stores->pluck('artist_url')->all(),
+        'description' => 'Música generada por IA que celebra la paternidad, la calidez familiar y la cercanía del corazón.',
+    ];
 @endphp
 
 <x-layouts::public>
+    @slot('schemaJson')
+        <script type="application/ld+json">
+            {!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+        </script>
+    @endslot
+
     <!-- Hero Section -->
     <section class="pt-32 pb-20 w-full bg-paper-100 dark:bg-brand-950">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center px-4 md:px-6 lg:px-8 max-w-7xl mx-auto">
@@ -32,12 +47,13 @@
 
             <!-- Right Decoration -->
             <div class="hidden md:flex justify-center items-center">
-                <div class="relative w-64 h-64 md:w-80 md:h-80">
-                    <img src="{{ asset('logo.png') }}" alt="Decoración" class="w-full h-full object-contain animate-float" />
+                <div class="relative size-64 md:size-128 rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="{{ asset('images/hero.jpg') }}" alt="Logo de Las Canciones de un Papá" class="w-full h-full object-contain animate-float" />
                 </div>
             </div>
         </div>
     </section>
+
 
     <!-- Releases Section -->
     <section id="releases" class="py-24 px-4 md:px-6 lg:px-8 bg-white/50 dark:bg-[#161615]/50">
@@ -120,7 +136,7 @@
                             ['icon' => '🎵', 'title' => 'Música Auténtica', 'desc' => 'Canciones con corazón'],
                             ['icon' => '🤖', 'title' => 'Tecnología IA', 'desc' => 'Innovación creativa'],
                             ['icon' => '👨‍👧‍👦', 'title' => 'Para La Familia', 'desc' => 'Historias compartidas'],
-                            ['icon' => '🌱', 'title' => 'Orgánico', 'desc' => 'Cálido y cercano'],
+                            ['icon' => '❤️', 'title' => 'Corazón', 'desc' => 'Cálido y cercano'],
                         ] as $feature)
                             <div class="flex gap-3 p-4 rounded-lg bg-[#E67E22]/10 dark:bg-[#E67E22]/5">
                                 <span class="text-2xl">{{ $feature['icon'] }}</span>
@@ -142,7 +158,7 @@
                         <div class="absolute inset-0 flex items-center justify-center">
                             <div class="text-center space-y-4">
                                 <div class="inline-flex items-center justify-center">
-                                    <x-app-logo-icon class="w-32 h-32 object-contain" />
+                                    <img src="{{ asset('images/about.jpg') }}" alt="Logo de Las Canciones de un Papá" class="w-full h-full object-contain" />
                                 </div>
                             </div>
                         </div>
@@ -187,4 +203,4 @@
             @endif
         </div>
     </section>
-</x-layouts.public>
+</x-layouts::public>

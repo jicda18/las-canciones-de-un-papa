@@ -103,4 +103,4 @@ erDiagram
 
 - **Tipo de Release**: Calculado dinámicamente — un release con más de 1 track es "album", con 1 o menos es "single". Se puede filtrar con el scope `ofType('album')` o `ofType('single')`.
 - **iFrame Logic**: Se muestra el iFrame de `smart_link_url` cuando está disponible.
-- **Cover Fallback**: Los accessors `cover` en Release, Track y `logo` en Store devuelven `asset('logo.png')` cuando el path no es una URL válida.
+- **Cover Fallback**: Los accessors `cover` en Release, Track y `logo` en Store devuelven `asset('images/logo.png')` cuando el path no es una URL válida.

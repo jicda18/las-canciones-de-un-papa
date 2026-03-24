@@ -7,15 +7,33 @@
 
         <title>{{ $title ?? 'Las Canciones de un Papá' }}</title>
         <meta name="description" content="{{ $description ?? 'Música generada por IA que celebra la paternidad, la calidez familiar y la cercanía del corazón.' }}">
+        <meta name="keywords" content="{{ $keywords ?? 'música infantil, canciones para niños, música en español, inteligencia artificial, música y paternidad, cuentos cantados, canciones de cuna, Spanish children music, AI music, fatherhood songs' }}">
+        <!-- Open Graph -->
         <meta property="og:title" content="{{ $title ?? 'Las Canciones de un Papá' }}">
         <meta property="og:description" content="{{ $description ?? 'Música generada por IA que celebra la paternidad, la calidez familiar y la cercanía del corazón.' }}">
-        <meta property="og:type" content="website">
+        <meta property="og:type" content="{{ $ogType ?? 'website' }}">
         <meta property="og:url" content="{{ url()->current() }}">
+        <meta property="og:image" content="{{ $ogImage ?? asset('images/og-image.png') }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:type" content="image/jpeg">
+
+        <!-- Twitter Card -->
         <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ $title ?? 'Las Canciones de un Papá' }}">
+        <meta name="twitter:description" content="{{ $description ?? 'Música generada por IA que celebra la paternidad, la calidez familiar y la cercanía del corazón.' }}">
+        <meta name="twitter:image" content="{{ $ogImage ?? asset('images/og-image.png') }}">
+
+        <!-- Canonical URL -->
+        <link rel="canonical" href="{{ url()->current() }}">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet">
+
+        <!-- Schema.org -->
+        {{ $schemaJson ?? '' }}
+
 
         <!-- Styles -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])

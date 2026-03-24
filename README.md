@@ -176,7 +176,7 @@ LasCancionesDeUnPapa/
 │   ├── database-design.md    # Diseño de BD
 │   └── SRS.md               # Requisitos del sistema
 └── public/                   # Archivos públicos
-    ├── logo.png             # Logo del proyecto
+    ├── images/logo.png             # Logo del proyecto
     └── build/               # Activos compilados
 
 ```
