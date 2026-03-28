@@ -16,7 +16,7 @@ Route::view('privacidad', 'pages.privacy')->name('privacy');
 Route::view('terminos', 'pages.terms')->name('terms');
 
 Route::prefix('admin')->middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+    Route::view('/', 'dashboard')->name('dashboard');
 });
 
 require __DIR__.'/settings.php';

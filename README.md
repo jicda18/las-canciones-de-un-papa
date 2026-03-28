@@ -123,7 +123,7 @@ php artisan serve
 
 ### Panel de Administración
 
-- **Dashboard** `/admin/dashboard` - Área administrativa (requiere autenticación)
+- **Dashboard** `/admin` - Área administrativa (requiere autenticación)
 
 ## 🗂️ Estructura del Proyecto
 

@@ -66,11 +66,8 @@ new class extends Component
                             <img
                                 src="{{ $link->store->logo }}"
                                 alt="{{ $link->store->name }}"
-                                class="w-4 h-4 object-contain"
+                                class="h-6 object-contain"
                             />
-                            <span class="text-xs font-medium text-ink-900 dark:text-[#f0ede9]">
-                                {{ $link->store->name }}
-                            </span>
                         </button>
                     @endif
                 @endforeach
