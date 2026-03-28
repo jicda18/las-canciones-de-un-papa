@@ -16,7 +16,7 @@ new class extends Component
 ?>
 
 <a
-    href="@if($track->release) {{ route('releases.tracks.show', [$track->release->slug, $track->slug]) }} @else '#' @endif"
+    href="@if($track->release) {{ route('tracks.show', $track->slug) }} @else '#' @endif"
     class="group cursor-pointer p-4 rounded-lg bg-white/50 dark:bg-brand-950/50 hover:bg-white/80 dark:hover:bg-brand-950/80 transition-colors border border-gray-200 dark:border-gray-700 block"
 >
     <div class="flex flex-col gap-4">

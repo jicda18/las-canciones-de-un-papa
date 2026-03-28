@@ -38,7 +38,7 @@
     @foreach ($tracks as $track)
         @if ($track->release)
             <url>
-                <loc>{{ route('releases.tracks.show', [$track->release->slug, $track->slug]) }}</loc>
+                <loc>{{ route('tracks.show', $track->slug) }}</loc>
                 <lastmod>{{ $track->updated_at->toAtomString() }}</lastmod>
                 <changefreq>monthly</changefreq>
                 <priority>0.7</priority>

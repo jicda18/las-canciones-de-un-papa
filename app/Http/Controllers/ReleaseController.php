@@ -45,14 +45,14 @@ class ReleaseController extends Controller
         return view('releases.show', compact('release', 'schemaJson'));
     }
 
-    public function showTrack(string $releaseSlug, string $trackSlug): View
+    public function showTrack(string $slug): View
     {
-        $release = Release::whereSlug($releaseSlug)->firstOrFail();
-
-        $track = Track::whereSlug($trackSlug)
-            ->whereReleaseId($release->id)
-            ->with(['links.store' => fn ($query) => $query->orderBy('position')])
+        $track = Track::whereSlug($slug)
+            ->with(['release.tracks', 'links.store' => fn ($query) => $query->orderBy('position')])
             ->firstOrFail();
+
+        $release = $track->release;
+        $hasMultipleTracks = $release->tracks->count() > 1;
 
         // Generate JSON-LD schema for MusicRecording
         $schema = [
@@ -81,6 +81,6 @@ class ReleaseController extends Controller
 
         $schemaJson = json_encode($schema);
 
-        return view('releases.tracks.show', compact('release', 'track', 'schemaJson'));
+        return view('releases.tracks.show', compact('release', 'track', 'schemaJson', 'hasMultipleTracks'));
     }
 }

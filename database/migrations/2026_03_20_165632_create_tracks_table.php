@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('release_id')->constrained()->cascadeOnDelete();
             $table->string('title');
-            $table->string('slug')->index();
+            $table->string('slug')->unique();
             $table->string('cover_path');
             $table->integer('duration');
             $table->text('description');

@@ -4,7 +4,7 @@
     $links = $release->links()->with('store')->orderBy('position')->get();
 @endphp
 
-<div class="group cursor-pointer">
+<a href="{{ route('releases.show', $release->slug) }}" class="group cursor-pointer block">
     <div class="space-y-4">
         <!-- Cover Image -->
         <div class="relative overflow-hidden rounded-2xl shadow-lg">
@@ -15,9 +15,9 @@
             />
             <!-- Overlay on Hover -->
             <div class="absolute inset-0 bg-linear-to-t from-brand-700/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                <a href="{{ route('releases.show', $release->slug) }}" class="w-full py-3 rounded-xl bg-[#E67E22] hover:bg-[#d97f1a] text-white font-semibold text-lg transition-colors text-center">
+                <div class="w-full py-3 rounded-xl bg-[#E67E22] group-hover:bg-[#d97f1a] text-white font-semibold text-lg transition-colors text-center">
                     Más Info
-                </a>
+                </div>
             </div>
         </div>
 
@@ -58,22 +58,21 @@
             @if ($links->count() > 0)
                 <div class="flex flex-wrap gap-2">
                     @foreach ($links as $link)
-                        <a
-                            href="{{ $link->url }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                        <button
+                            type="button"
+                            onclick="event.preventDefault(); event.stopPropagation(); window.open('{{ $link->url }}', '_blank');"
                             title="{{ $link->store->name }}"
-                            class="inline-flex items-center justify-center py-2 rounded-lg group/store"
+                            class="inline-flex items-center justify-center py-2 rounded-lg group/store cursor-pointer"
                         >
                             <img
                                 src="{{ $link->store->logo }}"
                                 alt="{{ $link->store->name }}"
                                 class="h-5 object-contain"
                             />
-                        </a>
+                        </button>
                     @endforeach
                 </div>
             @endif
         </div>
     </div>
-</div>
+</a>

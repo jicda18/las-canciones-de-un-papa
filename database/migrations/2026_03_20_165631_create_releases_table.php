@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('releases', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('slug')->index();
+            $table->string('slug')->unique();
             $table->string('cover_path');
             $table->date('release_date');
             $table->string('smart_link_url')->nullable();

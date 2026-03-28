@@ -13,7 +13,7 @@ class CreateTrack
         return Track::create([
             'release_id' => $release->id,
             'title' => $title,
-            'slug' => $release->slug.'/'.Str::slug($title),
+            'slug' => Str::slug($title),
             'cover_path' => $coverPath,
             'duration' => $duration,
             'description' => $description,

@@ -6,9 +6,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 Route::view('releases', 'releases')->name('releases');
-Route::get('releases/{slug}/tracks/{trackSlug}', [ReleaseController::class, 'showTrack'])->where('trackSlug', '.*')->name('releases.tracks.show');
 Route::get('releases/{slug}', [ReleaseController::class, 'show'])->name('releases.show');
 Route::view('tracks', 'tracks')->name('tracks');
+Route::get('tracks/{slug}', [ReleaseController::class, 'showTrack'])->where('slug', '.*')->name('tracks.show');
 
 Route::get('sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
 
