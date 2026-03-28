@@ -20,7 +20,7 @@ Inspirada directamente en el logo:
 
 Se sugiere el uso de fuentes de Google Fonts:
 
-- **Headings (Títulos):** `Fredoka` o `Outfit`. Son fuentes redondeadas, amigables y modernas que complementan el estilo del logo.
+- **Headings (Títulos):** `Outfit`. Fuente amigable, moderna y muy limpia que complementa el estilo del proyecto.
 - **Body (Cuerpo):** `Inter` o `Roboto`. Fuentes sans-serif altamente legibles para descripciones y listas.
 
 ## 4. Elementos de UI
@@ -28,7 +28,6 @@ Se sugiere el uso de fuentes de Google Fonts:
 - **Bordes:** Esquinas muy redondeadas (`rounded-2xl` o `rounded-3xl` en Tailwind).
 - **Sombras:** Sombras suaves y difusas (`shadow-lg`) para dar profundidad sin ser agresivo.
 - **Iconografía:** Iconos lineales o con relleno suave (estilo Heroicons o Lucide).
-- **Texturas:** Posibilidad de un ligero grano de papel en el fondo para reforzar el estilo artesanal.
 
 ## 5. Estética de los Releases
 

@@ -1,4 +1,10 @@
 <x-layouts::public :title="$release->title" :description="$release->description ?? 'Lanzamiento musical único'" :ogImage="$release->cover" ogType="MusicAlbum">
+    <x-slot:schemaJson>
+        <script type="application/ld+json">
+            {!! $schemaJson !!}
+        </script>
+    </x-slot:schemaJson>
+
     <section class="py-24 px-4 md:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto">
             <!-- Breadcrumb Navigation -->

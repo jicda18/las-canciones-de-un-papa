@@ -2,17 +2,19 @@
 
 namespace App\Models;
 
+use Database\Factories\TrackFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Facades\Storage;
 
 #[Fillable(['release_id', 'title', 'slug', 'cover_path', 'duration', 'description', 'position'])]
 class Track extends Model
 {
-    /** @use HasFactory<\Database\Factories\TrackFactory> */
+    /** @use HasFactory<TrackFactory> */
     use HasFactory;
 
     protected function casts(): array
@@ -43,7 +45,7 @@ class Track extends Model
         return $this->belongsTo(Release::class);
     }
 
-    public function links(): \Illuminate\Database\Eloquent\Relations\MorphMany
+    public function links(): MorphMany
     {
         return $this->morphMany(Link::class, 'linkable');
     }

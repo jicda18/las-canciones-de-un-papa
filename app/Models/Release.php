@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\ReleaseFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -9,12 +10,13 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Facades\Storage;
 
 #[Fillable(['title', 'slug', 'cover_path', 'release_date', 'smart_link_url', 'description'])]
 class Release extends Model
 {
-    /** @use HasFactory<\Database\Factories\ReleaseFactory> */
+    /** @use HasFactory<ReleaseFactory> */
     use HasFactory;
 
     /**
@@ -47,7 +49,7 @@ class Release extends Model
         );
     }
 
-   /**
+    /**
      * Scope a query to only include releases of a given type.
      */
     #[Scope]
@@ -71,7 +73,7 @@ class Release extends Model
         return $this->hasMany(Track::class);
     }
 
-    public function links(): \Illuminate\Database\Eloquent\Relations\MorphMany
+    public function links(): MorphMany
     {
         return $this->morphMany(Link::class, 'linkable');
     }
