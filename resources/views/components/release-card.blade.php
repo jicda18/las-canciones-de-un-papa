@@ -42,7 +42,7 @@
                 </p>
             @endif
 
-            <!-- Type Badge -->
+            <!-- Type Badge and Share -->
             <div class="pt-2 flex gap-2">
                 <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold {{ $release->type === 'album' ? 'bg-[#E67E22]/20 text-[#E67E22]' : 'bg-forest-600/20 text-forest-600' }}">
                     {{ ucfirst($release->type) }}
@@ -52,27 +52,39 @@
                         {{ $release->tracks()->count() }} canción{{ $release->tracks()->count() !== 1 ? 'es' : '' }}
                     </span>
                 @endif
+
+                <!-- Share -->
+                <div class="shrink-0 flex items-center justify-end ml-auto">
+                    <x-share-buttons 
+                        :url="route('releases.show', $release->slug)" 
+                        :text="'Te comparto este lanzamiento: ' . $release->title" 
+                        :compact="true" 
+                    />
+                </div>
             </div>
 
-            <!-- Store Links -->
-            @if ($links->count() > 0)
+            <!-- Footer: Store Links  -->
+            <div class="flex items-center justify-between flex-wrap gap-4 mt-4 pt-2 border-t border-gray-100 dark:border-brand-900/50">
+                <!-- Store Links -->
                 <div class="flex flex-wrap gap-2">
-                    @foreach ($links as $link)
-                        <button
-                            type="button"
-                            onclick="event.preventDefault(); event.stopPropagation(); window.open('{{ $link->url }}', '_blank');"
-                            title="{{ $link->store->name }}"
-                            class="inline-flex items-center justify-center py-2 rounded-lg group/store cursor-pointer"
-                        >
-                            <img
-                                src="{{ $link->store->logo }}"
-                                alt="{{ $link->store->name }}"
-                                class="h-5 object-contain"
-                            />
-                        </button>
-                    @endforeach
+                    @if ($links->count() > 0)
+                        @foreach ($links as $link)
+                            <button
+                                type="button"
+                                onclick="event.preventDefault(); event.stopPropagation(); window.open('{{ $link->url }}', '_blank');"
+                                title="{{ $link->store->name }}"
+                                class="inline-flex items-center justify-center py-2 rounded-lg group/store cursor-pointer"
+                            >
+                                <img
+                                    src="{{ $link->store->logo }}"
+                                    alt="{{ $link->store->name }}"
+                                    class="h-5 object-contain"
+                                />
+                            </button>
+                        @endforeach
+                    @endif
                 </div>
-            @endif
+            </div>
         </div>
     </div>
 </a>

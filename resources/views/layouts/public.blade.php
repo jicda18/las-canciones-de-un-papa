@@ -37,6 +37,18 @@
 
         <!-- Styles -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+        <!-- Theme Initialization -->
+        <script>
+            (function() {
+                const theme = localStorage.getItem('theme');
+                if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            })();
+        </script>
     </head>
     <body class="bg-[#FDFCF0] dark:bg-zinc-950 text-ink-900 dark:text-[#f0ede9] font-sans antialiased">
         <!-- Navigation -->
@@ -49,16 +61,25 @@
                     </a>
                 </div>
                 <!-- Menu Items -->
-                <div class="flex items-center gap-8">
+                <div class="flex items-center gap-6 md:gap-8">
                     <a href="{{ route('releases') }}" class="text-brand-700 dark:text-[#f0ede9] text-sm font-medium hover:text-[#E67E22] transition-colors">
                         Lanzamientos
                     </a>
                     <a href="{{ route('tracks') }}" class="text-brand-700 dark:text-[#f0ede9] text-sm font-medium hover:text-[#E67E22] transition-colors">
                         Canciones
                     </a>
-                    <a href="{{ route('home') }}#listen" class="text-brand-700 dark:text-[#f0ede9] text-sm font-medium hover:text-[#E67E22] transition-colors">
+                    <a href="{{ route('home') }}#listen" class="hidden sm:block text-brand-700 dark:text-[#f0ede9] text-sm font-medium hover:text-[#E67E22] transition-colors">
                         Donde Escuchar
                     </a>
+                    
+                    <button id="theme-toggle" type="button" class="text-brand-700 dark:text-[#f0ede9] hover:text-[#E67E22] transition-colors p-1 rounded-full outline-offset-4 outline-[#E67E22]" aria-label="Cambiar tema oscuro">
+                        <svg id="theme-toggle-dark-icon" class="hidden w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+                        </svg>
+                        <svg id="theme-toggle-light-icon" class="hidden w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+                        </svg>
+                    </button>
                 </div>
             </div>
         </nav>
@@ -69,5 +90,30 @@
         </main>
 
         <x-footer />
+
+        <script>
+            const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+            const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+            const themeToggleBtn = document.getElementById('theme-toggle');
+
+            if (document.documentElement.classList.contains('dark')) {
+                themeToggleLightIcon.classList.remove('hidden');
+            } else {
+                themeToggleDarkIcon.classList.remove('hidden');
+            }
+
+            themeToggleBtn.addEventListener('click', function() {
+                themeToggleDarkIcon.classList.toggle('hidden');
+                themeToggleLightIcon.classList.toggle('hidden');
+
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+        </script>
     </body>
 </html>

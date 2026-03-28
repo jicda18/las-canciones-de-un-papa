@@ -101,6 +101,9 @@
                             </div>
                         </div>
                     @endif
+
+                    <!-- Share Buttons -->
+                    <x-share-buttons :text="'Te comparto esta canción: ' . $track->title" />
                 </div>
             </div>
 

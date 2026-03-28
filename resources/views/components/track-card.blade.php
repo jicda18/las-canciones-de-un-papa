@@ -52,26 +52,38 @@ new class extends Component
             </div>
         </div>
 
-        <!-- Store Links -->
-        @if ($track->links->isNotEmpty())
+        <!-- Footer: Store Links & Share -->
+        <div class="flex items-center justify-between flex-wrap gap-4 mt-2">
+            <!-- Store Links -->
             <div class="flex gap-2 flex-wrap">
-                @foreach ($track->links->sortBy('position') as $link)
-                    @if ($link->store)
-                        <button
-                            type="button"
-                            onclick="event.stopPropagation(); window.open('{{ $link->url }}', '_blank');"
-                            class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/60 dark:bg-brand-900/60 hover:bg-white/80 dark:hover:bg-brand-900/80 transition-colors border border-gray-200 dark:border-gray-700 cursor-pointer"
-                            title="{{ $link->store->name }}"
-                        >
-                            <img
-                                src="{{ $link->store->logo }}"
-                                alt="{{ $link->store->name }}"
-                                class="h-6 object-contain"
-                            />
-                        </button>
-                    @endif
-                @endforeach
+                @if ($track->links->isNotEmpty())
+                    @foreach ($track->links->sortBy('position') as $link)
+                        @if ($link->store)
+                            <button
+                                type="button"
+                                onclick="event.stopPropagation(); window.open('{{ $link->url }}', '_blank');"
+                                class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/60 dark:bg-brand-900/60 hover:bg-white/80 dark:hover:bg-brand-900/80 transition-colors border border-gray-200 dark:border-gray-700 cursor-pointer"
+                                title="{{ $link->store->name }}"
+                            >
+                                <img
+                                    src="{{ $link->store->logo }}"
+                                    alt="{{ $link->store->name }}"
+                                    class="h-5 object-contain"
+                                />
+                            </button>
+                        @endif
+                    @endforeach
+                @endif
             </div>
-        @endif
+
+            <!-- Share -->
+            <div class="shrink-0 flex items-center justify-end ml-auto">
+                <x-share-buttons 
+                    :url="$track->release ? route('tracks.show', $track->slug) : url('/')" 
+                    :text="'Te comparto esta canción: ' . $track->title" 
+                    :compact="true" 
+                />
+            </div>
+        </div>
     </div>
 </a>

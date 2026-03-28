@@ -87,6 +87,9 @@
                             </div>
                         </div>
                     @endif
+
+                    <!-- Share Buttons -->
+                    <x-share-buttons :text="'Te comparto este lanzamiento: ' . $release->title" />
                 </div>
             </div>
 
