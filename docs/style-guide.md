@@ -33,4 +33,4 @@ Se sugiere el uso de fuentes de Google Fonts:
 
 - Las portadas deben ser las protagonistas.
 - El grid de la home debe mostrar las artes en grande con un efecto hover sutil (escala suave).
-- Uso de "Glassmorphism" sutil en la landing page para que el iFrame o los links se sientan integrados.
+- Uso de "Glassmorphism" sutil en botones o tarjetas para que los elementos interactivos o links se sientan integrados.

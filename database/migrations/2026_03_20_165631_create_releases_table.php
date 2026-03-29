@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('slug')->unique();
             $table->string('cover_path');
-            $table->date('release_date');
+            $table->date('release_date')->index();
             $table->string('smart_link_url')->nullable();
             $table->text('description');
             $table->timestamps();

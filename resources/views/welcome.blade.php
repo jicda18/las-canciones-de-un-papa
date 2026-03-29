@@ -1,5 +1,7 @@
 @php
-    $releases = \App\Models\Release::latest('release_date')->take(8)->get();
+    $upcoming = \App\Models\Release::upcoming()->oldest('release_date')->take(1)->get();
+    $released = \App\Models\Release::released()->latest('release_date')->take(8 - $upcoming->count())->get();
+    $releases = $upcoming->concat($released);
     $stores = \App\Models\Store::orderBy('position')->get();
     $schema = [
         '@context' => 'https://schema.org',

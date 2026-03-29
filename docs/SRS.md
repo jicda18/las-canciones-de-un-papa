@@ -18,7 +18,7 @@ La aplicación es un sistema de gestión de contenido (CMS) ligero y una platafo
   - Título, arte de portada, fecha de salida, descripción breve.
   - Tracklist (si es álbum o EP) con descripciones opcionales.
   - **Lógica de enlaces (SmartLinks vs Stores)**:
-    - Si el release aún no cuenta con links directos a tiendas (estado inicial), se mostrará una landing propia que contiene el iFrame del Smart Link provisto por el distribuidor.
+    - Si el release aún no cuenta con links directos a tiendas (estado inicial), se renderizará un botón de "Pre-guardar" que dirigirá al usuario al Smart Link oficial provisto por el distribuidor.
     - Una vez agregados los links directos (días después de la creación), la página mostrará el grid oficial de logos de tiendas con sus links directos.
 - **SEO y Metadatos**:
   - Generación de meta tags dinámicos (OpenGraph/Twitter Cards) por release.

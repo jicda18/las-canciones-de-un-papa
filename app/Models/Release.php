@@ -68,6 +68,12 @@ class Release extends Model
         $query->where('release_date', '<=', now());
     }
 
+    #[Scope]
+    protected function upcoming(Builder $query): void
+    {
+        $query->where('release_date', '>', now());
+    }
+
     public function tracks(): HasMany
     {
         return $this->hasMany(Track::class);

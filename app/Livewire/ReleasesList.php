@@ -14,7 +14,9 @@ class ReleasesList extends Component
 
     public function render()
     {
-        $releases = Release::latest('release_date')
+        $releases = Release::query()
+            ->released()
+            ->latest('release_date')
             ->paginate($this->perPage);
 
         return view('livewire.releases-list', [

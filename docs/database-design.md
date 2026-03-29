@@ -15,7 +15,7 @@ erDiagram
         string slug "index"
         string cover_path
         date release_date
-        string smart_link_url "nullable, iFrame URL"
+        string smart_link_url "nullable, Smart Link URL externo"
         text description
         timestamps created_at
         timestamps updated_at
@@ -73,7 +73,7 @@ erDiagram
 
 - `type` no se almacena — se calcula dinámicamente según la cantidad de tracks (`> 1` = album, `<= 1` = single).
 - `cover_path` es nullable; el modelo devuelve un logo por defecto vía el accessor `cover`.
-- `smart_link_url` es nullable; se usa para embeber un iFrame cuando está disponible.
+- `smart_link_url` es nullable; se usa para direccionar externamente cuando está disponible.
 
 ### 2.2. Tracks
 
@@ -102,5 +102,5 @@ erDiagram
 ## 3. Lógica de Negocio
 
 - **Tipo de Release**: Calculado dinámicamente — un release con más de 1 track es "album", con 1 o menos es "single". Se puede filtrar con el scope `ofType('album')` o `ofType('single')`.
-- **iFrame Logic**: Se muestra el iFrame de `smart_link_url` cuando está disponible.
+- **Smart Link Logic**: Se muestra un botón de redirección apuntando a `smart_link_url` cuando la lista de enlaces de tiendas esté vacía.
 - **Cover Fallback**: Los accessors `cover` en Release, Track y `logo` en Store devuelven `asset('images/logo.png')` cuando el path no es una URL válida.

@@ -13,6 +13,13 @@
                 alt="{{ $release->title }}"
                 class="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-110"
             />
+            <!-- Upcoming Badge -->
+            @if ($release->release_date > now())
+                <div class="absolute top-3 right-3 bg-brand-900/80 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md z-10 flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Próximamente
+                </div>
+            @endif
             <!-- Overlay on Hover -->
             <div class="absolute inset-0 bg-linear-to-t from-brand-700/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                 <div class="w-full py-3 rounded-xl bg-[#E67E22] group-hover:bg-[#d97f1a] text-white font-semibold text-lg transition-colors text-center">

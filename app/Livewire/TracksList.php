@@ -17,6 +17,9 @@ class TracksList extends Component
         $tracks = Track::query()
             ->join('releases', 'tracks.release_id', '=', 'releases.id')
             ->select('tracks.*')
+            ->whereHas('release', function ($query) {
+                $query->released();
+            })
             ->orderByDesc('releases.release_date')
             ->with('release')
             ->paginate($this->perPage);
