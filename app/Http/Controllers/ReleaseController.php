@@ -35,7 +35,7 @@ class ReleaseController extends Controller
             'track' => $release->tracks->map(fn ($track) => [
                 '@type' => 'MusicRecording',
                 'name' => $track->title,
-                'duration' => 'PT'.intval($track->duration).'M',
+                'duration' => 'PT'.intval($track->duration).'S',
                 'position' => $track->position,
             ])->toArray(),
         ];
@@ -61,7 +61,7 @@ class ReleaseController extends Controller
             'name' => $track->title,
             'description' => $track->description,
             'image' => $track->cover,
-            'duration' => 'PT'.intval($track->duration).'M',
+            'duration' => 'PT'.intval($track->duration).'S',
             'datePublished' => $release->release_date->toIso8601String(),
             'byArtist' => [
                 '@type' => 'MusicGroup',
