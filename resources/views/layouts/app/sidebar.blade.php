@@ -24,6 +24,9 @@
                     <flux:sidebar.item icon="shopping-bag" :href="route('admin.stores')" :current="request()->routeIs('admin.stores')" wire:navigate>
                         {{ __('Plataformas') }}
                     </flux:sidebar.item>
+                    <flux:sidebar.item icon="users" :href="route('admin.users')" :current="request()->routeIs('admin.users')" wire:navigate>
+                        {{ __('Usuarios') }}
+                    </flux:sidebar.item>
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 

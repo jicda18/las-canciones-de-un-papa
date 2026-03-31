@@ -23,6 +23,7 @@ Route::prefix('admin')->middleware(['auth', 'verified'])->group(function () {
     Route::get('lanzamientos', Releases::class)->name('admin.releases');
     Route::get('canciones', Tracks::class)->name('admin.tracks');
     Route::get('plataformas', Stores::class)->name('admin.stores');
+    Route::get('usuarios', \App\Livewire\Admin\Users::class)->name('admin.users');
 });
 
 require __DIR__.'/settings.php';
