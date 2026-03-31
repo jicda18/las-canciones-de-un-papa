@@ -24,7 +24,7 @@ class LinksManager extends Component
     public function openLinksManager(int $id, string $type)
     {
         $this->modelId = $id;
-        $this->modelType = 'App\\Models\\' . class_basename($type);
+        $this->modelType = 'App\\Models\\'.class_basename($type);
         $this->reset(['store_id', 'url']);
         $this->resetValidation();
         Flux::modal('links-manager-modal')->show();

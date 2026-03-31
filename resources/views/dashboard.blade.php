@@ -157,7 +157,7 @@
                         </svg>
                         {{ __('Nuevo Lanzamiento') }}
                     </flux:link>
-                    <flux:link wire:navigate class="flex! items-center gap-3 rounded-lg border border-brand-200/50 dark:border-brand-700/50 bg-brand-50/50 dark:bg-brand-900/20 px-4 py-3 font-medium text-brand-700 dark:text-brand-200 transition-all hover:border-brand-300 dark:hover:border-brand-600 hover:shadow-md cursor-pointer">
+                    <flux:link href="{{ route('admin.tracks') }}" wire:navigate class="flex! items-center gap-3 rounded-lg border border-brand-200/50 dark:border-brand-700/50 bg-brand-50/50 dark:bg-brand-900/20 px-4 py-3 font-medium text-brand-700 dark:text-brand-200 transition-all hover:border-brand-300 dark:hover:border-brand-600 hover:shadow-md cursor-pointer">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                         </svg>

@@ -18,6 +18,9 @@
                     <flux:sidebar.item icon="musical-note" :href="route('admin.releases')" :current="request()->routeIs('admin.releases')" wire:navigate>
                         {{ __('Lanzamientos') }}
                     </flux:sidebar.item>
+                    <flux:sidebar.item icon="play-circle" :href="route('admin.tracks')" :current="request()->routeIs('admin.tracks')" wire:navigate>
+                        {{ __('Canciones') }}
+                    </flux:sidebar.item>
                     <flux:sidebar.item icon="shopping-bag" :href="route('admin.stores')" :current="request()->routeIs('admin.stores')" wire:navigate>
                         {{ __('Plataformas') }}
                     </flux:sidebar.item>

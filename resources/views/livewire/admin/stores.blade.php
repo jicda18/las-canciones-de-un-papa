@@ -143,8 +143,8 @@
                                             wire:click="openEdit({{ $store->id }})"
                                             size="sm"
                                             variant="ghost"
-                                            icon="pencil"
-                                            class="text-brand-700! dark:text-amber-200 hover:bg-brand-800/10! dark:hover:bg-brand-200/10! transition-all cursor-pointer!"
+                                            icon="pencil-square"
+                                            class="text-blue-600! dark:text-blue-400 hover:bg-blue-800/10! dark:hover:bg-blue-200/10! transition-all cursor-pointer!"
                                             id="edit-store-{{ $store->id }}"
                                         />
                                         <flux:button
