@@ -15,6 +15,9 @@
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
+                    <flux:sidebar.item icon="musical-note" :href="route('admin.releases')" :current="request()->routeIs('admin.releases')" wire:navigate>
+                        {{ __('Lanzamientos') }}
+                    </flux:sidebar.item>
                     <flux:sidebar.item icon="shopping-bag" :href="route('admin.stores')" :current="request()->routeIs('admin.stores')" wire:navigate>
                         {{ __('Plataformas') }}
                     </flux:sidebar.item>

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ReleaseController;
 use App\Http\Controllers\SitemapController;
+use App\Livewire\Admin\Releases;
 use App\Livewire\Admin\Stores;
 use Illuminate\Support\Facades\Route;
 
@@ -18,6 +19,7 @@ Route::view('terminos', 'pages.terms')->name('terms');
 
 Route::prefix('admin')->middleware(['auth', 'verified'])->group(function () {
     Route::view('/', 'dashboard')->name('dashboard');
+    Route::get('lanzamientos', Releases::class)->name('admin.releases');
     Route::get('plataformas', Stores::class)->name('admin.stores');
 });
 

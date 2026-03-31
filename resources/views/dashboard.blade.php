@@ -101,8 +101,7 @@
                         <flux:heading size="lg" class="text-brand-900 dark:text-amber-50">
                             {{ __('Últimos Lanzamientos') }}
                         </flux:heading>
-                        {{-- <flux:link href="{{ route('releases.index') }}" wire:navigate class="text-sm font-semibold text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 transition-colors"> --}}
-                        <flux:link wire:navigate class="text-sm font-semibold text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 transition-colors">
+                        <flux:link href="{{ route('admin.releases') }}" wire:navigate class="text-sm font-semibold text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 transition-colors">
                             {{ __('Ver todos') }} →
                         </flux:link>
                     </div>
@@ -152,22 +151,19 @@
                     </flux:heading>
                 </div>
                 <div class="flex flex-col gap-3 p-6 h-[calc(100%-(var(--spacing)*12)-(var(--text-base)*1.5))]">
-                    {{-- <flux:link href="{{ route('releases.create') }}" wire:navigate class="flex items-center gap-3 rounded-lg border border-amber-200/50 dark:border-amber-700/50 bg-amber-50/50 dark:bg-amber-900/20 px-4 py-3 font-medium text-amber-700 dark:text-amber-200 transition-all hover:border-amber-300 dark:hover:border-amber-600 hover:shadow-md"> --}}
-                    <flux:link wire:navigate class="flex! items-center gap-3 rounded-lg border border-amber-200/50 dark:border-amber-700/50 bg-amber-50/50 dark:bg-amber-900/20 px-4 py-3 font-medium text-amber-700 dark:text-amber-200 transition-all hover:border-amber-300 dark:hover:border-amber-600 hover:shadow-md">
+                    <flux:link href="{{ route('admin.releases') }}" wire:navigate class="flex! items-center gap-3 rounded-lg border border-amber-200/50 dark:border-amber-700/50 bg-amber-50/50 dark:bg-amber-900/20 px-4 py-3 font-medium text-amber-700 dark:text-amber-200 transition-all hover:border-amber-300 dark:hover:border-amber-600 hover:shadow-md cursor-pointer">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                         </svg>
                         {{ __('Nuevo Lanzamiento') }}
                     </flux:link>
-                    {{-- <flux:link href="{{ route('tracks.create') }}" wire:navigate class="flex items-center gap-3 rounded-lg border border-brand-200/50 dark:border-brand-700/50 bg-brand-50/50 dark:bg-brand-900/20 px-4 py-3 font-medium text-brand-700 dark:text-brand-200 transition-all hover:border-brand-300 dark:hover:border-brand-600 hover:shadow-md"> --}}
-                    <flux:link wire:navigate class="flex! items-center gap-3 rounded-lg border border-brand-200/50 dark:border-brand-700/50 bg-brand-50/50 dark:bg-brand-900/20 px-4 py-3 font-medium text-brand-700 dark:text-brand-200 transition-all hover:border-brand-300 dark:hover:border-brand-600 hover:shadow-md">
+                    <flux:link wire:navigate class="flex! items-center gap-3 rounded-lg border border-brand-200/50 dark:border-brand-700/50 bg-brand-50/50 dark:bg-brand-900/20 px-4 py-3 font-medium text-brand-700 dark:text-brand-200 transition-all hover:border-brand-300 dark:hover:border-brand-600 hover:shadow-md cursor-pointer">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                         </svg>
                         {{ __('Nueva Canción') }}
                     </flux:link>
-                    {{-- <flux:link href="{{ route('stores.index') }}" wire:navigate class="flex items-center gap-3 rounded-lg border border-forest-200/50 dark:border-forest-700/50 bg-forest-50/50 dark:bg-forest-900/20 px-4 py-3 font-medium text-forest-700 dark:text-forest-200 transition-all hover:border-forest-300 dark:hover:border-forest-600 hover:shadow-md"> --}}
-                    <flux:link href="{{ route('admin.stores') }}" wire:navigate class="flex! items-center gap-3 rounded-lg border border-forest-200/50 dark:border-forest-700/50 bg-forest-50/50 dark:bg-forest-900/20 px-4 py-3 font-medium text-forest-700 dark:text-forest-200 transition-all hover:border-forest-300 dark:hover:border-forest-600 hover:shadow-md">
+                    <flux:link href="{{ route('admin.stores') }}" wire:navigate class="flex! items-center gap-3 rounded-lg border border-forest-200/50 dark:border-forest-700/50 bg-forest-50/50 dark:bg-forest-900/20 px-4 py-3 font-medium text-forest-700 dark:text-forest-200 transition-all hover:border-forest-300 dark:hover:border-forest-600 hover:shadow-md cursor-pointer">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                         </svg>

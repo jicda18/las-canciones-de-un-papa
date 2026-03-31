@@ -135,8 +135,16 @@ class Stores extends Component
 
     public function render()
     {
+        $search = str_replace(
+            ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', 'Á', 'É', 'Í', 'Ó', 'Ú', 'Ü', 'Ñ'],
+            ['a', 'e', 'i', 'o', 'u', 'u', 'n', 'a', 'e', 'i', 'o', 'u', 'u', 'n'],
+            mb_strtolower($this->search, 'UTF-8')
+        );
+
         $stores = Store::query()
-            ->when($this->search, fn ($query) => $query->where('name', 'like', '%'.$this->search.'%'))
+            ->when($this->search, function ($query) use ($search) {
+                $query->whereRaw("TRANSLATE(LOWER(name), 'áéíóúüñÁÉÍÓÚÜÑ', 'aeiouunAEIOUUN') ILIKE ?", ['%'.$search.'%']);
+            })
             ->orderBy('position')
             ->orderBy('name')
             ->paginate(10);
