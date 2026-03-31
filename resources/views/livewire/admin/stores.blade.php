@@ -1,6 +1,6 @@
-<div class="flex h-full w-full flex-1 flex-col gap-6">
+<div class="space-y-6">
     {{-- Header --}}
-    <div class="flex items-center justify-between gap-4 rounded-2xl border border-brand-200/50 dark:border-brand-700/50 bg-linear-to-br from-brand-50 to-amber-50 dark:from-brand-900/40 dark:to-amber-900/20 p-8 backdrop-blur-xl">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 rounded-2xl border border-brand-200/50 dark:border-brand-700/50 bg-linear-to-br from-brand-50 to-amber-50 dark:from-brand-900/40 dark:to-amber-900/20 p-8 backdrop-blur-xl">
         <div class="flex flex-col gap-2">
             <flux:heading size="xl" class="text-brand-900 dark:text-amber-50">
                 {{ __('Plataformas') }}
@@ -9,165 +9,115 @@
                 {{ __('Gestiona las plataformas de streaming y descarga musical') }}
             </flux:text>
         </div>
-        <flux:button wire:click="openCreate" variant="primary" icon="plus" class="cursor-pointer!">
+        <flux:button wire:click="openCreate" variant="primary" icon="plus" class="cursor-pointer! w-full md:w-auto">
             {{ __('Nueva Plataforma') }}
         </flux:button>
     </div>
 
-    {{-- Stores Table Container --}}
-    <div class="relative overflow-hidden rounded-3xl border border-brand-200/50 dark:border-brand-700/50 bg-white/40 dark:bg-brand-900/10 backdrop-blur-3xl shadow-2xl shadow-brand-500/5 transition-all duration-500">
-        
-        {{-- Table Toolbar (Search & Filters) --}}
-        <div class="p-4 border-b border-brand-200/50 dark:border-brand-700/50 bg-linear-to-r from-brand-50/50 to-transparent dark:from-brand-800/10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div class="max-w-md w-full">
-                <flux:input 
-                    wire:model.live.debounce.300ms="search" 
-                    icon="magnifying-glass" 
-                    placeholder="{{ __('Buscar por nombre...') }}" 
-                    clearable
-                    class="bg-white/80! dark:bg-brand-900/40! border-brand-200/50! dark:border-brand-700/50! shadow-xs ring-offset-2 focus:ring-brand-500 transition-all"
-                />
-            </div>
-            
-            <div class="flex items-center gap-3">
-                <flux:text class="text-xs font-bold text-brand-500/60 uppercase tracking-widest">{{ \App\Models\Store::count() }} {{ __('registradas') }}</flux:text>
-            </div>
+    <!-- Filtros y Búsqueda -->
+    <div class="flex items-center gap-4 bg-white dark:bg-brand-900/40 p-4 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
+        <div class="w-full max-w-md">
+            <flux:input wire:model.live.debounce.300ms="search" icon="magnifying-glass" placeholder="{{ __('Buscar por nombre de plataforma...') }}" class="w-full" clearable />
+        </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="bg-white dark:bg-brand-900/40 border border-gray-200 dark:border-gray-800 shadow-sm rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left min-w-[800px]">
+                <thead class="bg-gray-50/50 dark:bg-brand-800/20 text-gray-500 dark:text-gray-400 font-medium border-b border-gray-200 dark:border-gray-800 uppercase tracking-wider text-xs">
+                    <tr>
+                        <th class="px-6 py-4 w-24">{{ __('Posición') }}</th>
+                        <th class="px-6 py-4">{{ __('Plataforma') }}</th>
+                        <th class="px-6 py-4">{{ __('Perfil Artista / Enlace') }}</th>
+                        <th class="px-6 py-4">{{ __('Enlaces') }}</th>
+                        <th class="px-8 py-4 text-right">{{ __('Acciones') }}</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+                    @forelse($stores as $store)
+                        <tr class="hover:bg-gray-50/50 dark:hover:bg-brand-800/10 transition-colors" wire:key="store-{{ $store->id }}">
+                            <td class="px-6 py-4 text-gray-500 dark:text-gray-400 font-mono text-xs">
+                                #{{ str_pad($store->position, 2, '0', STR_PAD_LEFT) }}
+                            </td>
+                            <td class="px-6 py-4 font-medium text-gray-900 dark:text-gray-100">
+                                <div class="flex items-center gap-4">
+                                    <div class="h-10 w-10 rounded-lg bg-gray-100 dark:bg-brand-800 flex items-center justify-center shrink-0 border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm p-1.5">
+                                        @if($store->logo_path)
+                                            <img src="{{ $store->logo }}" alt="{{ $store->name }}" class="h-full w-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                            <flux:icon.building-storefront class="w-5 h-5 text-gray-400 dark:text-gray-500 hidden" />
+                                        @else
+                                            <flux:icon.building-storefront class="w-5 h-5 text-gray-400 dark:text-gray-500" />
+                                        @endif
+                                    </div>
+                                    <span class="font-bold text-base text-gray-900 dark:text-gray-100">{{ $store->name }}</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-gray-600 dark:text-gray-300">
+                                @if($store->artist_url)
+                                    <a href="{{ $store->artist_url }}" target="_blank" class="flex items-center gap-2 hover:text-brand-500 transition-colors">
+                                        <flux:icon.arrow-top-right-on-square class="w-4 h-4 text-brand-500" />
+                                        <span>{{ Str::limit(preg_replace('#^https?://#', '', $store->artist_url), 30) }}</span>
+                                    </a>
+                                @else
+                                    <span class="text-gray-400 italic">{{ __('Sin enlace de artista') }}</span>
+                                @endif
+                            </td>
+                            <td class="px-6 py-4">
+                                @php
+                                    $linkCount = $store->links()->count();
+                                @endphp
+                                <div class="flex items-center gap-2">
+                                    <div class="flex items-center justify-center h-8 w-8 rounded-full {{ $linkCount > 0 ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400' : 'bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500' }}">
+                                        <flux:icon.link class="w-4 h-4" />
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-xs font-bold {{ $linkCount > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-gray-400 dark:text-gray-500' }}">
+                                            {{ $linkCount }} {{ $linkCount === 1 ? __('activo') : __('activos') }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-8 py-4 text-right">
+                                <div class="flex items-center justify-end gap-2 pr-1">
+                                    <flux:button
+                                        wire:click="openEdit({{ $store->id }})"
+                                        size="sm"
+                                        variant="ghost"
+                                        icon="pencil-square"
+                                        class="text-blue-600! dark:text-blue-400 hover:bg-blue-800/10! dark:hover:bg-blue-200/10! transition-all cursor-pointer!"
+                                        title="{{ __('Editar') }}"
+                                    />
+                                    <flux:button
+                                        wire:click="confirmDelete({{ $store->id }})"
+                                        size="sm"
+                                        variant="ghost"
+                                        icon="trash"
+                                        class="text-red-600! dark:text-red-400 hover:bg-red-800/10! dark:hover:bg-red-200/10! transition-all cursor-pointer!"
+                                        title="{{ __('Eliminar') }}"
+                                    />
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
+                                <div class="flex flex-col items-center justify-center">
+                                    <flux:icon.building-storefront class="w-12 h-12 mb-4 text-gray-300 dark:text-gray-600" />
+                                    <p class="text-lg font-medium">{{ __('No se encontraron plataformas') }}</p>
+                                    <p class="text-sm mt-1">{{ __('Agrega las tiendas donde está disponible tu música.') }}</p>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
 
-        @if ($stores->isEmpty())
-            <div class="flex flex-col items-center justify-center gap-8 p-24 text-center">
-                <div class="relative">
-                    <div class="absolute -inset-8 rounded-full bg-linear-to-tr from-brand-500/30 to-amber-500/30 blur-3xl opacity-50 dark:opacity-20 animate-pulse"></div>
-                    <div class="relative flex h-24 w-24 items-center justify-center rounded-3xl bg-linear-to-br from-brand-100 to-amber-100 dark:from-brand-800 dark:to-brand-700 shadow-2xl overflow-hidden group">
-                        <flux:icon.magnifying-glass class="w-12 h-12 text-brand-600 dark:text-amber-400 group-hover:scale-110 transition-transform duration-500" />
-                    </div>
-                </div>
-                <div class="flex flex-col gap-3 max-w-md">
-                    <flux:heading size="xl" class="text-3xl font-black tracking-tight text-brand-900 dark:text-white uppercase italic">
-                        {{ $search ? __('Sin resultados') : __('No hay plataformas') }}
-                    </flux:heading>
-                    <flux:text class="text-lg text-brand-600 dark:text-amber-100/40 leading-relaxed font-medium capitalize">
-                        {{ $search ? __("No encontramos ninguna plataforma que coincida con ':query'.", ['query' => $search]) : __('Comienza agregando los servicios donde tu música está disponible.') }}
-                    </flux:text>
-                </div>
-                @if($search)
-                    <flux:button wire:click="$set('search', '')" variant="ghost" icon="x-mark" class="cursor-pointer!">
-                        {{ __('Limpiar búsqueda') }}
-                    </flux:button>
-                @else
-                    <flux:button wire:click="openCreate" variant="primary" icon="plus" class="shadow-xl shadow-brand-500/30 text-lg uppercase tracking-wider px-8 py-4 font-black cursor-pointer!">
-                        {{ __('Agregar mi primera plataforma') }}
-                    </flux:button>
-                @endif
+        @if($stores->hasPages())
+            <div class="p-4 border-t border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-brand-900/20">
+                {{ $stores->links() }}
             </div>
-        @else
-            <div class="overflow-x-auto scrolling-touch">
-                <table class="w-full text-left border-collapse table-fixed">
-                    <thead>
-                        <tr class="bg-linear-to-r from-brand-50/80 to-amber-50/20 dark:from-brand-800/20 dark:to-transparent">
-                            <th class="w-24 px-8 py-6 text-sm font-black uppercase tracking-widest text-brand-600/70 dark:text-amber-300/50 border-b border-brand-200/50 dark:border-brand-700/50">
-                                {{ __('Posición') }}
-                            </th>
-                            <th class="w-1/3 px-8 py-6 text-sm font-black uppercase tracking-widest text-brand-600/70 dark:text-amber-300/50 border-b border-brand-200/50 dark:border-brand-700/50">
-                                {{ __('Nombre') }}
-                            </th>
-                            <th class="w-1/3 px-8 py-6 text-sm font-black uppercase tracking-widest text-brand-600/70 dark:text-amber-300/50 border-b border-brand-200/50 dark:border-brand-700/50">
-                                {{ __('Logo') }}
-                            </th>
-                            <th class="w-[300px] px-8 py-6 text-sm font-black uppercase tracking-widest text-brand-600/70 dark:text-amber-300/50 border-b border-brand-200/50 dark:border-brand-700/50">
-                                {{ __('Perfil Artista') }}
-                            </th>
-                            <th class="w-[200px] px-8 py-6 text-sm font-black uppercase tracking-widest text-brand-600/70 dark:text-amber-300/50 border-b border-brand-200/50 dark:border-brand-700/50">
-                                {{ __('Enlaces') }}
-                            </th>
-                            <th class="w-[180px] px-8 py-6 text-right text-sm font-black uppercase tracking-widest text-brand-600/70 dark:text-amber-300/50 border-b border-brand-200/50 dark:border-brand-700/50">
-                                {{ __('') }}
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-brand-100/50 dark:divide-brand-800/30">
-                        @foreach ($stores as $store)
-                            <tr class="group transition-all duration-300 hover:bg-linear-to-r hover:from-white/40 hover:to-transparent dark:hover:from-brand-800/40 dark:hover:to-transparent" wire:key="store-{{ $store->id }}">
-                                <td class="px-8 py-6">
-                                    <span class="text-xl font-black text-brand-800/50 dark:text-amber-200/20 tabular-nums italic">#{{ str_pad($store->position, 2, '0', STR_PAD_LEFT) }}</span>
-                                </td>
-                                <td class="px-8 py-6">
-                                    <span class="text-lg font-black text-brand-700 dark:text-amber-50 tabular-nums italic">{{ $store->name }}</span>
-                                </td>
-                                <td class="px-8 py-6">
-                                    <div class="flex items-center gap-5">
-                                        <div class="relative shrink-0">
-                                            <div class="absolute -inset-2 rounded-2xl bg-linear-to-tr from-brand-400/30 to-amber-400/30 opacity-0 group-hover:opacity-100 transition-all duration-500 blur-md"></div>
-                                            <div class="relative flex h-14 items-center justify-center rounded-2xl bg-white dark:bg-brand-900 border-2 border-brand-100/50 dark:border-brand-700/50 p-2.5 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
-                                                <img
-                                                    src="{{ $store->logo }}"
-                                                    alt="{{ $store->name }}"
-                                                    class="h-full w-full object-contain"
-                                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                                                >
-                                                <div class="hidden items-center justify-center h-full w-full">
-                                                    <flux:icon.link class="w-7 h-7 text-brand-200" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="px-8 py-6">
-                                    <div class="w-full">
-                                        <flux:link
-                                            href="{{ $store->artist_url }}"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            class="flex! items-center gap-3 p-2 pr-4 rounded-xl bg-brand-50/50 dark:bg-brand-800/40 border border-brand-100/50 dark:border-brand-700/50 hover:bg-white dark:hover:bg-brand-900 transition-all group/link"
-                                        >
-                                            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white dark:bg-brand-800 text-amber-600 dark:text-amber-400 shadow-sm transition-transform group-hover/link:rotate-12">
-                                                <flux:icon.arrow-top-right-on-square class="w-4 h-4" />
-                                            </div>
-                                            <span class="text-xs font-bold text-brand-600 dark:text-amber-100/70 truncate uppercase tracking-tighter">
-                                                {{ Str::limit(preg_replace('#^https?://#', '', $store->artist_url), 20) }}
-                                            </span>
-                                        </flux:link>
-                                    </div>
-                                </td>
-                                <td class="px-8 py-6">
-                                    <div class="flex flex-col gap-2">
-                                        <div class="flex items-end justify-between px-1">
-                                            <span class="text-2xl font-black text-brand-900 dark:text-white tabular-nums leading-none">{{ $store->links()->count() }}</span>
-                                            <span class="text-[9px] font-black italic uppercase text-emerald-500 tracking-tighter">{{ __('Active Links') }}</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="px-8 py-6 text-right">
-                                    <div class="flex items-center justify-end gap-2 pr-1">
-                                        <flux:button
-                                            wire:click="openEdit({{ $store->id }})"
-                                            size="sm"
-                                            variant="ghost"
-                                            icon="pencil-square"
-                                            class="text-blue-600! dark:text-blue-400 hover:bg-blue-800/10! dark:hover:bg-blue-200/10! transition-all cursor-pointer!"
-                                            id="edit-store-{{ $store->id }}"
-                                        />
-                                        <flux:button
-                                            wire:click="confirmDelete({{ $store->id }})"
-                                            size="sm"
-                                            variant="ghost"
-                                            icon="trash"
-                                            class="text-red-500! hover:bg-red-600/10 transition-all cursor-pointer!"
-                                            id="delete-store-{{ $store->id }}"
-                                        />
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-
-            @if ($stores->hasPages())
-                <div class="bg-linear-to-r from-transparent via-brand-50/40 to-transparent dark:via-brand-800/10 border-t border-brand-200/50 dark:border-brand-700/50 px-10 py-6">
-                    {{ $stores->links() }}
-                </div>
-            @endif
         @endif
     </div>
 

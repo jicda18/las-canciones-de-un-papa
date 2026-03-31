@@ -26,6 +26,10 @@ class Releases extends Component
 
     public string $search = '';
 
+    public ?string $dateFrom = null;
+
+    public ?string $dateTo = null;
+
     public string $title = '';
 
     public string $slug = '';
@@ -153,6 +157,16 @@ class Releases extends Component
         $this->resetPage();
     }
 
+    public function updatedDateFrom(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedDateTo(): void
+    {
+        $this->resetPage();
+    }
+
     #[On('links-managed')]
     public function refresh()
     {
@@ -170,6 +184,12 @@ class Releases extends Component
         $releases = Release::query()
             ->when($this->search, function ($query) use ($search) {
                 $query->whereRaw("TRANSLATE(LOWER(title), 'áéíóúüñÁÉÍÓÚÜÑ', 'aeiouunAEIOUUN') ILIKE ?", ['%'.$search.'%']);
+            })
+            ->when($this->dateFrom, function ($query) {
+                $query->whereDate('release_date', '>=', $this->dateFrom);
+            })
+            ->when($this->dateTo, function ($query) {
+                $query->whereDate('release_date', '<=', $this->dateTo);
             })
             ->orderByDesc('release_date')
             ->paginate(10);

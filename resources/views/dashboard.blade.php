@@ -93,9 +93,9 @@
         </div>
 
         <!-- Recent Content Section -->
-        <div class="grid gap-6 lg:grid-cols-3">
+        <div class="grid gap-6 grid-cols-1 lg:grid-cols-3">
             <!-- Recent Releases -->
-            <div class="col-span-2 rounded-2xl border border-brand-200/50 dark:border-brand-700/50 bg-white/50 dark:bg-brand-900/30 backdrop-blur-sm overflow-hidden">
+            <div class="col-span-1 lg:col-span-2 rounded-2xl border border-brand-200/50 dark:border-brand-700/50 bg-white/50 dark:bg-brand-900/30 backdrop-blur-sm overflow-hidden">
                 <div class="border-b border-brand-200/50 dark:border-brand-700/50 px-8 py-6">
                     <div class="flex items-center justify-between gap-4">
                         <flux:heading size="lg" class="text-brand-900 dark:text-amber-50">
@@ -144,13 +144,13 @@
             </div>
 
             <!-- Quick Actions -->
-            <div class="rounded-2xl border border-brand-200/50 dark:border-brand-700/50 bg-white/50 dark:bg-brand-900/30 backdrop-blur-sm overflow-hidden">
+            <div class="col-span-1 lg:col-span-1 rounded-2xl border border-brand-200/50 dark:border-brand-700/50 bg-white/50 dark:bg-brand-900/30 backdrop-blur-sm overflow-hidden">
                 <div class="border-b border-brand-200/50 dark:border-brand-700/50 px-8 py-6">
                     <flux:heading size="lg" class="text-brand-900 dark:text-amber-50">
                         {{ __('Acciones Rápidas') }}
                     </flux:heading>
                 </div>
-                <div class="flex flex-col gap-3 p-6 h-[calc(100%-(var(--spacing)*12)-(var(--text-base)*1.5))]">
+                <div class="flex flex-col gap-3 p-6 flex-1">
                     <flux:link href="{{ route('admin.releases') }}" wire:navigate class="flex! items-center gap-3 rounded-lg border border-amber-200/50 dark:border-amber-700/50 bg-amber-50/50 dark:bg-amber-900/20 px-4 py-3 font-medium text-amber-700 dark:text-amber-200 transition-all hover:border-amber-300 dark:hover:border-amber-600 hover:shadow-md cursor-pointer">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />

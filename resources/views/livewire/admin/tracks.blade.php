@@ -1,10 +1,15 @@
 <div class="space-y-6">
-    <div class="flex items-center justify-between">
-        <div>
-            <flux:heading size="xl" class="font-bold text-gray-900 dark:text-gray-100">{{ __('Administración de Canciones') }}</flux:heading>
-            <flux:text class="mt-1">{{ __('Gestiona las canciones, carátulas y sus enlaces de streaming.') }}</flux:text>
+    {{-- Header --}}
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 rounded-2xl border border-brand-200/50 dark:border-brand-700/50 bg-linear-to-br from-brand-50 to-amber-50 dark:from-brand-900/40 dark:to-amber-900/20 p-8 backdrop-blur-xl">
+        <div class="flex flex-col gap-2">
+            <flux:heading size="xl" class="text-brand-900 dark:text-amber-50">
+                {{ __('Canciones') }}
+            </flux:heading>
+            <flux:text class="text-brand-600 dark:text-amber-100/70">
+                {{ __('Gestiona tus canciones, carátulas y sus enlaces de streaming') }}
+            </flux:text>
         </div>
-        <flux:button wire:click="openCreate" variant="primary" icon="plus" class="cursor-pointer!">
+        <flux:button wire:click="openCreate" variant="primary" icon="plus" class="cursor-pointer! w-full md:w-auto">
             {{ __('Nueva Canción') }}
         </flux:button>
     </div>
