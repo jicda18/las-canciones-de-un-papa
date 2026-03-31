@@ -110,14 +110,13 @@
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             title="{{ $link->store->name }}"
-                                            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/60 dark:bg-brand-900/60 hover:bg-white/80 dark:hover:bg-brand-900/80 transition-colors border border-gray-200 dark:border-gray-700 backdrop-blur-md shadow-xs"
+                                            class="inline-flex items-center justify-center p-3 rounded-xl bg-white/60 dark:bg-brand-900/60 hover:bg-white/80 dark:hover:bg-brand-900/80 transition-all border border-gray-200 dark:border-gray-700 backdrop-blur-md shadow-xs hover:-translate-y-0.5 hover:shadow-md"
                                         >
                                             <img
                                                 src="{{ $link->store->logo }}"
                                                 alt="{{ $link->store->name }}"
-                                                class="h-5 object-contain"
+                                                class="h-6 w-auto object-contain"
                                             />
-                                            <span class="text-sm font-medium">{{ $link->store->name }}</span>
                                         </a>
                                     @endforeach
                                 </div>

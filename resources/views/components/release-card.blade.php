@@ -30,18 +30,25 @@
 
         <!-- Release Info -->
         <div class="space-y-2">
-            <div class="flex flex-wrap">
+            <div class="flex items-start justify-between gap-2">
                 <h3 class="text-xl font-bold text-ink-900 dark:text-[#f0ede9] group-hover:text-[#E67E22] transition-colors line-clamp-2">
                     {{ $release->title }}
                 </h3>
-
-                <span class="text-sm text-forest-500 dark:text-[#c5bfb5] flex items-center gap-2 ml-auto">
-                    <svg class="w-4 h-4 text-[#E67E22]" fill="currentColor"" viewBox="0 0 640 640">
-                        <path d="M216 64C229.3 64 240 74.7 240 88L240 128L400 128L400 88C400 74.7 410.7 64 424 64C437.3 64 448 74.7 448 88L448 128L480 128C515.3 128 544 156.7 544 192L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 192C96 156.7 124.7 128 160 128L192 128L192 88C192 74.7 202.7 64 216 64zM216 176L160 176C151.2 176 144 183.2 144 192L144 240L496 240L496 192C496 183.2 488.8 176 480 176L216 176zM144 288L144 480C144 488.8 151.2 496 160 496L480 496C488.8 496 496 488.8 496 480L496 288L144 288z"/>
+                
+                <!-- Mobile Navigation Indicator -->
+                <div class="shrink-0 text-gray-400 dark:text-gray-500 group-hover:text-[#E67E22] transition-colors lg:hidden mt-0.5">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                     </svg>
-                    {{ $release->release_date->format('d M Y') }}
-                </span>
+                </div>
             </div>
+
+            <span class="text-sm text-forest-500 dark:text-[#c5bfb5] flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#E67E22]" fill="currentColor" viewBox="0 0 640 640">
+                    <path d="M216 64C229.3 64 240 74.7 240 88L240 128L400 128L400 88C400 74.7 410.7 64 424 64C437.3 64 448 74.7 448 88L448 128L480 128C515.3 128 544 156.7 544 192L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 192C96 156.7 124.7 128 160 128L192 128L192 88C192 74.7 202.7 64 216 64zM216 176L160 176C151.2 176 144 183.2 144 192L144 240L496 240L496 192C496 183.2 488.8 176 480 176L216 176zM144 288L144 480C144 488.8 151.2 496 160 496L480 496C488.8 496 496 488.8 496 480L496 288L144 288z"/>
+                </svg>
+                {{ $release->release_date->format('d M Y') }}
+            </span>
 
             @if ($withDescription && $release->description)
                 <p class="text-sm text-ink-900 dark:text-[#d0ccc5] line-clamp-2">

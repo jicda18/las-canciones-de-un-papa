@@ -29,9 +29,9 @@ new class extends Component
             />
         </div>
 
-        <div class="flex flex-col gap-4 grow">
+        <div class="flex flex-col gap-4 grow max-w-[calc(100%-var(--spacing)*16)]">
             <!-- Track Header -->
-            <div class="flex items-center gap-4">
+            <div class="flex justify-between items-center gap-4">
                 <!-- Track Info -->
                 <div class="grow min-w-0">
                     <div class="flex items-center gap-2">
@@ -54,9 +54,11 @@ new class extends Component
                     </p>
                 </div>
 
-                <!-- More Info Button -->
-                <div class="px-4 py-2 rounded-lg bg-[#E67E22] hover:bg-[#d97f1a] text-white text-sm font-semibold transition-colors shrink-0">
-                    Más info
+                <!-- Mobile Navigation Indicator -->
+                <div class="shrink-0 text-gray-400 dark:text-gray-500 group-hover:text-[#E67E22] transition-colors lg:hidden flex items-center">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
                 </div>
             </div>
 
