@@ -3,7 +3,7 @@
 use App\Models\Setting;
 use Illuminate\Support\Facades\Cache;
 use Livewire\Attributes\Title;
-use Livewire\Volt\Component;
+use Livewire\Component;
 
 new #[Title('Configuración del Sitio')] class extends Component {
     public string $google_analytics_id = '';
@@ -30,12 +30,15 @@ new #[Title('Configuración del Sitio')] class extends Component {
     }
 }; ?>
 
-<section class="w-full">
+<section class="max-w-3xl mx-auto w-full py-6">
     @include('partials.settings-heading')
 
     <flux:heading class="sr-only">{{ __('Ajustes del Sitio') }}</flux:heading>
 
-    <x-pages::settings.layout :heading="__('Ajustes del Sitio')" :subheading="__('Actualiza la configuración global del proyecto público.')">
+    <div class="space-y-12">
+        <section class="w-full">
+            <flux:heading size="lg">{{ __('Ajustes del Sitio') }}</flux:heading>
+            <flux:subheading>{{ __('Actualiza la configuración global del proyecto público.') }}</flux:subheading>
         <form wire:submit="save" class="mt-6 space-y-6">
             <flux:input
                 wire:model="google_analytics_id"
@@ -55,5 +58,6 @@ new #[Title('Configuración del Sitio')] class extends Component {
                 </x-action-message>
             </div>
         </form>
-    </x-pages::settings.layout>
+        </section>
+    </div>
 </section>
