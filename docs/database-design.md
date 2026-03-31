@@ -27,7 +27,7 @@ erDiagram
         string title
         string slug "index"
         string cover_path "nullable"
-        string duration
+        integer duration "segundos"
         text description
         integer position
         timestamps created_at

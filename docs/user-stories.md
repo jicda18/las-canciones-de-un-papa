@@ -15,3 +15,6 @@
 - **US2.3**: Como administrador, quiero designar un Smart Link oficial para dirigir al usuario a pre-guardar la música.
 - **US2.4**: Como administrador, quiero editar la información de un lanzamiento existente para actualizar sus links de tiendas una vez publicados.
 - **US2.5**: Como administrador, quiero eliminar un lanzamiento si fue cancelado o contiene errores.
+- **US2.6**: Como administrador, quiero administrar "Canciones" (Tracks) con su propio CRUD para poder construir visualmente la discografía y enriquecer cada tema individualmente.
+- **US2.7**: Como administrador, quiero gestionar las plataformas de streaming disponibles (Stores) subiendo sus propios logotipos en formato premium.
+- **US2.8**: Como administrador, quiero asignar, editar y ordenar interactivamente (mediante drag-and-drop) los enlaces oficiales de un álbum o canción, sin recargar la página.

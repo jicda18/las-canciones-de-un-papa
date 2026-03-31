@@ -30,8 +30,16 @@ La aplicación es un sistema de gestión de contenido (CMS) ligero y una platafo
 - **Autenticación**: Login simple para el administrador.
 - **Gestión de Releases**:
   - Crear, Editar, Eliminar lanzamientos.
-  - Campos: Título, Tipo (Single/EP/Album), Cover Image, Fecha, Smart Link URL, Store Links (JSON/Array).
-  - Gestión de canciones para el tracklist.
+  - Campos: Título, Tipo (Single/EP/Album) calculado automáticamente, Cover Image, Fecha, Smart Link URL.
+- **Gestión de Canciones (Tracks)**:
+  - Crear, Editar, Eliminar temas musicales dependientes de un lanzamiento.
+  - Campos: Título, Duración, Número de pista (posición), Cover Image alternativo.
+- **Gestión de Plataformas (Stores)**:
+  - Manejar las tiendas de distribución de música con logotipo y nombre.
+- **Gestión de Enlaces (Links Provider)**:
+  - Administración polimórfica (tanto para álbumes como para canciones individuales).
+  - Listado tipo drag-and-drop para priorizar qué link ve el usuario de manera interactiva.
+
 
 ## 4. Requerimientos No Funcionales
 
