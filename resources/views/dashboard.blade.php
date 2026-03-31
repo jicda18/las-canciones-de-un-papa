@@ -167,7 +167,7 @@
                         {{ __('Nueva Canción') }}
                     </flux:link>
                     {{-- <flux:link href="{{ route('stores.index') }}" wire:navigate class="flex items-center gap-3 rounded-lg border border-forest-200/50 dark:border-forest-700/50 bg-forest-50/50 dark:bg-forest-900/20 px-4 py-3 font-medium text-forest-700 dark:text-forest-200 transition-all hover:border-forest-300 dark:hover:border-forest-600 hover:shadow-md"> --}}
-                    <flux:link wire:navigate class="flex! items-center gap-3 rounded-lg border border-forest-200/50 dark:border-forest-700/50 bg-forest-50/50 dark:bg-forest-900/20 px-4 py-3 font-medium text-forest-700 dark:text-forest-200 transition-all hover:border-forest-300 dark:hover:border-forest-600 hover:shadow-md">
+                    <flux:link href="{{ route('admin.stores') }}" wire:navigate class="flex! items-center gap-3 rounded-lg border border-forest-200/50 dark:border-forest-700/50 bg-forest-50/50 dark:bg-forest-900/20 px-4 py-3 font-medium text-forest-700 dark:text-forest-200 transition-all hover:border-forest-300 dark:hover:border-forest-600 hover:shadow-md">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                         </svg>
