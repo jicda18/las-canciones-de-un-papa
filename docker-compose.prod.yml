@@ -31,6 +31,8 @@ services:
     depends_on:
       - db
       - cache
+    volumes:
+      - lcp_public_storage:/var/www/html/storage/app/public
 
   db:
     image: postgres:18-alpine
@@ -73,3 +75,4 @@ networks:
 volumes:
   postgres_data:
   redis_data:
+  lcp_public_storage:

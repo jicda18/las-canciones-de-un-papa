@@ -40,7 +40,14 @@ RUN apk add --no-cache $PHPIZE_DEPS \
     zip \
     unzip \
     bash \
-    && docker-php-ext-install pgsql pdo_pgsql pcntl zip bcmath exif sockets intl \
+    dcron \
+    freetype-dev \
+    libjpeg-turbo-dev \
+    libpng-dev \
+    && docker-php-ext-configure gd \
+      --with-freetype \
+      --with-jpeg \
+    && docker-php-ext-install pgsql pdo_pgsql pcntl zip bcmath exif sockets intl gd \
     && printf "yes\n" | pecl install igbinary zstd redis \
     && docker-php-ext-enable igbinary redis zstd \
     && apk del $PHPIZE_DEPS
@@ -55,10 +62,15 @@ COPY --from=vendor-builder /app/vendor ./vendor
 
 # Configuración de producción de PHP
 COPY docker/php/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
+COPY docker/php/php.ini /usr/local/etc/php/conf.d/php.ini
 
 # Permisos correctos para Laravel
 RUN chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
+
+# Copy cron scheduler and ensure crond is available
+COPY docker/cron/scheduler /etc/crontabs/www-data
+RUN chmod 0644 /etc/crontabs/www-data
 
 # Puerto de RoadRunner / Octane
 EXPOSE 8000
