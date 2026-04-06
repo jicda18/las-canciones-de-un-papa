@@ -38,6 +38,7 @@
                 <thead class="bg-gray-50/50 dark:bg-brand-800/20 text-gray-500 dark:text-gray-400 font-medium border-b border-gray-200 dark:border-gray-800 uppercase tracking-wider text-xs">
                     <tr>
                         <th class="px-6 py-4">{{ __('Lanzamiento') }}</th>
+                        <th class="px-6 py-4">{{ __('Slug') }}</th>
                         <th class="px-6 py-4">{{ __('Fecha') }}</th>
                         <th class="px-6 py-4">{{ __('Smart Link') }}</th>
                         <th class="px-6 py-4">{{ __('Canciones') }}</th>
@@ -64,6 +65,9 @@
                                         </span>
                                     </div>
                                 </div>
+                            </td>
+                            <td class="px-6 py-4 font-mono text-xs text-gray-500 dark:text-gray-400">
+                                {{ $release->slug }}
                             </td>
                             <td class="px-6 py-4 text-gray-600 dark:text-gray-300">
                                 <div class="flex flex-col">
@@ -133,7 +137,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
+                            <td colspan="7" class="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
                                 <div class="flex flex-col items-center justify-center">
                                     <flux:icon.rectangle-stack class="w-12 h-12 mb-4 text-gray-300 dark:text-gray-600" />
                                     <p class="text-lg font-medium">{{ __('No se encontraron lanzamientos') }}</p>
@@ -222,42 +226,13 @@
                     <flux:error name="description" />
                 </flux:field>
 
-                <flux:field>
-                    <flux:label>{{ __('Portada (Artwork)') }}</flux:label>
-                    @if ($existingCoverPath && ! $coverFile)
-                        <div class="mb-2 flex items-center gap-3">
-                            <div class="flex h-16 w-16 items-center justify-center rounded-lg border border-brand-200/50 dark:border-brand-700/50 bg-white dark:bg-brand-800 overflow-hidden">
-                                <img src="{{ filter_var($existingCoverPath, FILTER_VALIDATE_URL) ? $existingCoverPath : Storage::url($existingCoverPath) }}" alt="Portada actual" class="h-full w-full object-cover">
-                            </div>
-                            <flux:text size="sm" class="text-brand-500 dark:text-amber-100/60">
-                                {{ __('Portada actual.') }}
-                            </flux:text>
-                        </div>
-                    @endif
-                    @if ($coverFile)
-                        <div class="mb-2 flex items-center gap-3">
-                            <div class="flex h-16 w-16 items-center justify-center rounded-lg border border-brand-200/50 dark:border-brand-700/50 bg-white dark:bg-brand-800 overflow-hidden">
-                                <img src="{{ $coverFile->temporaryUrl() }}" alt="Vista previa" class="h-full w-full object-cover">
-                            </div>
-                            <flux:text size="sm" class="text-amber-600 dark:text-amber-400">
-                                {{ __('Vista previa nueva portada') }}
-                            </flux:text>
-                        </div>
-                    @endif
-                    <flux:input
-                        wire:model="coverFile"
-                        type="file"
-                        accept="image/*"
-                        id="release-cover"
-                    />
-                    <flux:error name="coverFile" />
-                </flux:field>
+                @include('components.cover-uploader', ['name' => 'coverFile', 'modelVar' => $coverFile, 'existing' => $existingCoverPath, 'label' => __('Portada (Artwork)')])
 
                 <div class="flex items-center justify-end gap-3 pt-2 border-t border-brand-200/50 dark:border-brand-700/50">
                     <flux:button type="button" wire:click="closeModal" variant="ghost" class="cursor-pointer!">
                         {{ __('Cancelar') }}
                     </flux:button>
-                    <flux:button type="submit" variant="primary" id="release-save-btn" class="cursor-pointer!">
+                    <flux:button type="submit" variant="primary" id="release-save-btn" class="cursor-pointer!" wire:loading.attr="disabled" wire:target="coverFile">
                         {{ $editingReleaseId ? __('Actualizar') : __('Guardar') }}
                     </flux:button>
                 </div>

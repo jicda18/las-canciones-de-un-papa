@@ -167,42 +167,13 @@
                     <flux:error name="position" />
                 </flux:field>
 
-                <flux:field>
-                    <flux:label>{{ __('Logo') }}</flux:label>
-                    @if ($existingLogoPath && ! $logoFile)
-                        <div class="mb-2 flex items-center gap-3">
-                            <div class="flex h-12 w-12 items-center justify-center rounded-lg border border-brand-200/50 dark:border-brand-700/50 bg-white dark:bg-brand-800 p-1.5">
-                                <img src="{{ filter_var($existingLogoPath, FILTER_VALIDATE_URL) ? $existingLogoPath : Storage::url($existingLogoPath) }}" alt="Logo actual" class="h-full w-full object-contain">
-                            </div>
-                            <flux:text size="sm" class="text-brand-500 dark:text-amber-100/60">
-                                {{ __('Logo actual. Sube uno nuevo para reemplazarlo.') }}
-                            </flux:text>
-                        </div>
-                    @endif
-                    @if ($logoFile)
-                        <div class="mb-2 flex items-center gap-3">
-                            <div class="flex h-12 w-12 items-center justify-center rounded-lg border border-brand-200/50 dark:border-brand-700/50 bg-white dark:bg-brand-800 p-1.5">
-                                <img src="{{ $logoFile->temporaryUrl() }}" alt="Vista previa" class="h-full w-full object-contain">
-                            </div>
-                            <flux:text size="sm" class="text-amber-600 dark:text-amber-400">
-                                {{ __('Vista previa del nuevo logo') }}
-                            </flux:text>
-                        </div>
-                    @endif
-                    <flux:input
-                        wire:model="logoFile"
-                        type="file"
-                        accept="image/*"
-                        id="store-logo"
-                    />
-                    <flux:error name="logoFile" />
-                </flux:field>
+                @include('components.cover-uploader', ['name' => 'logoFile', 'modelVar' => $logoFile, 'existing' => $existingLogoPath, 'label' => __('Logo')])
 
                 <div class="flex items-center justify-end gap-3 pt-2 border-t border-brand-200/50 dark:border-brand-700/50">
                     <flux:button type="button" wire:click="closeModal" variant="ghost" class="cursor-pointer!">
                         {{ __('Cancelar') }}
                     </flux:button>
-                    <flux:button type="submit" variant="primary" id="store-save-btn" class="cursor-pointer!">
+                    <flux:button type="submit" variant="primary" id="store-save-btn" class="cursor-pointer!" wire:loading.attr="disabled" wire:target="logoFile">
                         {{ $editingStoreId ? __('Actualizar') : __('Crear') }}
                     </flux:button>
                 </div>

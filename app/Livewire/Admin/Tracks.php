@@ -6,7 +6,9 @@ use App\Models\Release;
 use App\Models\Track;
 use Flux\Flux;
 use Illuminate\Support\Facades\Storage;
+use App\Services\ImageService;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
@@ -69,7 +71,10 @@ class Tracks extends Component
         $this->validate([
             'release_id' => 'required|exists:releases,id',
             'title' => 'required|string|max:255',
-            'slug' => 'nullable|string|max:255|unique:tracks,slug,'.$this->editingTrackId,
+            'slug' => [
+                'nullable', 'string', 'max:255',
+                Rule::unique('tracks', 'slug')->ignore($this->editingTrackId),
+            ],
             'coverFile' => 'nullable|image|max:10240',
             'duration' => 'nullable|integer|min:0',
             'description' => 'nullable|string',
@@ -80,10 +85,13 @@ class Tracks extends Component
 
         if ($this->coverFile) {
             if ($this->editingTrackId && $this->existingCoverPath && ! filter_var($this->existingCoverPath, FILTER_VALIDATE_URL)) {
-                Storage::delete($this->existingCoverPath);
+                Storage::disk('public')->delete($this->existingCoverPath);
             }
 
-            $coverPath = $this->coverFile->store('tracks', 'public');
+            $newPath = ImageService::processAndStoreUpload($this->coverFile, 'tracks');
+            if ($newPath) {
+                $coverPath = $newPath;
+            }
         }
 
         $slug = $this->slug ?: Str::slug($this->title);
@@ -132,7 +140,7 @@ class Tracks extends Component
         $track = Track::findOrFail($this->deletingTrackId);
 
         if ($track->cover_path && ! filter_var($track->cover_path, FILTER_VALIDATE_URL)) {
-            Storage::delete($track->cover_path);
+            Storage::disk('public')->delete($track->cover_path);
         }
 
         $track->delete();

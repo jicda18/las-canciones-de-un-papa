@@ -6,7 +6,9 @@ use App\Models\Release;
 use Exception;
 use Flux\Flux;
 use Illuminate\Support\Facades\Storage;
+use App\Services\ImageService;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
@@ -69,7 +71,10 @@ class Releases extends Component
     {
         $this->validate([
             'title' => 'required|string|max:255',
-            'slug' => 'nullable|string|max:255|unique:releases,slug,'.$this->editingReleaseId, // Todo: error al crear
+                'slug' => [
+                    'nullable', 'string', 'max:255',
+                    Rule::unique('releases', 'slug')->ignore($this->editingReleaseId),
+                ],
             'coverFile' => 'nullable|image|max:10240',
             'release_date' => 'required|date',
             'smart_link_url' => 'nullable|string|url|max:255',
@@ -80,10 +85,13 @@ class Releases extends Component
 
         if ($this->coverFile) {
             if ($this->editingReleaseId && $this->existingCoverPath && ! filter_var($this->existingCoverPath, FILTER_VALIDATE_URL)) {
-                Storage::delete($this->existingCoverPath);
+                Storage::disk('public')->delete($this->existingCoverPath);
             }
 
-            $coverPath = $this->coverFile->store('releases', 'public');
+            $newPath = ImageService::processAndStoreUpload($this->coverFile, 'releases');
+            if ($newPath) {
+                $coverPath = $newPath;
+            }
         }
 
         $slug = $this->slug ?: Str::slug($this->title);
@@ -124,7 +132,7 @@ class Releases extends Component
         $release = Release::findOrFail($this->deletingReleaseId);
 
         if ($release->cover_path && ! filter_var($release->cover_path, FILTER_VALIDATE_URL)) {
-            Storage::delete($release->cover_path);
+            Storage::disk('public')->delete($release->cover_path);
         }
 
         $release->delete();

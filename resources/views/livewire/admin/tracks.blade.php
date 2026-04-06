@@ -207,67 +207,17 @@
                     </flux:field>
                 </div>
 
-                <!-- Columna Derecha: Cover -->
-                <div class="space-y-4">
-                    <flux:field>
-                        <flux:label>{{ __('Carátula (Opcional)') }}</flux:label>
-
-                        <div class="mt-2 flex items-center justify-center w-full">
-                            <label for="cover-upload" class="flex flex-col items-center justify-center w-full h-64 border-2 border-brand-300 border-dashed rounded-xl cursor-pointer bg-brand-50 hover:bg-brand-100 dark:border-brand-700 dark:bg-brand-900/50 dark:hover:bg-brand-800 transition-colors overflow-hidden relative group">
-
-                                {{-- Preview de imagen existente si no hay nueva subida --}}
-                                @if($existingCoverPath && !$coverFile && filter_var($existingCoverPath, FILTER_VALIDATE_URL))
-                                    <div class="absolute inset-0 w-full h-full">
-                                        <img src="{{ $existingCoverPath }}" class="w-full h-full object-cover">
-                                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                            <span class="text-white font-medium flex items-center gap-2"><flux:icon.arrow-up-tray class="w-5 h-5"/> {{ __('Cambiar imagen') }}</span>
-                                        </div>
-                                    </div>
-                                @elseif($existingCoverPath && !$coverFile)
-                                    <div class="absolute inset-0 w-full h-full">
-                                        <img src="{{ Storage::url($existingCoverPath) }}" class="w-full h-full object-cover">
-                                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                            <span class="text-white font-medium flex items-center gap-2"><flux:icon.arrow-up-tray class="w-5 h-5"/> {{ __('Cambiar imagen') }}</span>
-                                        </div>
-                                    </div>
-                                @endif
-
-                                {{-- Preview de nueva imagen subida --}}
-                                @if($coverFile)
-                                    <div class="absolute inset-0 w-full h-full">
-                                        <img src="{{ $coverFile->temporaryUrl() }}" class="w-full h-full object-cover">
-                                        <div class="absolute inset-0 bg-black/50 flex flex-col items-center justify-center transition-opacity opacity-0 group-hover:opacity-100">
-                                             <span class="text-white font-medium flex items-center gap-2 mb-2"><flux:icon.arrow-up-tray class="w-5 h-5"/> {{ __('Cambiar imagen') }}</span>
-                                        </div>
-                                    </div>
-                                @endif
-
-                                {{-- Estado vacío --}}
-                                @if(!$existingCoverPath && !$coverFile)
-                                    <div class="flex flex-col items-center justify-center pt-5 pb-6">
-                                        <flux:icon.photo class="w-10 h-10 mb-3 text-brand-400" />
-                                        <p class="mb-2 text-sm text-brand-600 dark:text-brand-400 font-semibold">{{ __('Haz clic para subir') }}</p>
-                                        <p class="text-xs text-brand-500 dark:text-brand-400 text-center px-4">{{ __('Si no subes nada, se usará la de lanzamiento') }}</p>
-                                    </div>
-                                @endif
-
-                                <input id="cover-upload" type="file" wire:model="coverFile" class="hidden" accept="image/*" />
-                            </label>
-                        </div>
-                        <div wire:loading wire:target="coverFile" class="text-sm text-brand-600 mt-2 font-medium flex items-center gap-2">
-                            <flux:icon.arrow-path class="w-4 h-4 animate-spin" /> {{ __('Subiendo imagen...') }}
-                        </div>
-                        <flux:error name="coverFile" />
-                        <flux:description class="text-xs pt-1 mt-2 text-center text-gray-500">{{ __('10 MB MÁX, JPG, PNG, WEBP.') }}</flux:description>
-                    </flux:field>
-                </div>
+                <!-- Cover moved to end of form -->
             </div>
+
+            {{-- Image uploader (now at end of form) --}}
+            @include('components.cover-uploader', ['name' => 'coverFile', 'modelVar' => $coverFile, 'existing' => $existingCoverPath, 'label' => __('Carátula (Opcional)')])
 
             <div class="flex justify-end gap-3 pt-4 border-t border-gray-200 dark:border-gray-800 mt-2">
                 <flux:button type="button" wire:click="closeModal" variant="ghost" class="cursor-pointer!">
                     {{ __('Cancelar') }}
                 </flux:button>
-                <flux:button type="submit" variant="primary" class="cursor-pointer!" wire:loading.attr="disabled">
+                <flux:button type="submit" variant="primary" class="cursor-pointer!" wire:loading.attr="disabled" wire:target="coverFile">
                     {{ __('Guardar Canción') }}
                 </flux:button>
             </div>
