@@ -24,7 +24,7 @@
     <!-- Tabla -->
     <div class="bg-white dark:bg-brand-900/40 border border-gray-200 dark:border-gray-800 shadow-sm rounded-xl overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left min-w-[800px]">
+            <table class="w-full text-sm text-left min-w-200">
                 <thead class="bg-gray-50/50 dark:bg-brand-800/20 text-gray-500 dark:text-gray-400 font-medium border-b border-gray-200 dark:border-gray-800 uppercase tracking-wider text-xs">
                     <tr>
                         <th class="px-6 py-4 w-24">{{ __('Posición') }}</th>
