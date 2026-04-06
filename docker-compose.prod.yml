@@ -1,0 +1,75 @@
+services:
+  app:
+    build:
+      context: .
+    image: cruxys/lascancionesdeunpapa:1.0.0
+    container_name: lcp-app
+    restart: unless-stopped
+    environment:
+      - APP_ENV=production
+      - APP_KEY=${APP_KEY}
+      - DB_CONNECTION=pgsql
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_DATABASE=${DB_DATABASE:-laravel}
+      - DB_USERNAME=${DB_USERNAME:-laravel}
+      - DB_PASSWORD=${DB_PASSWORD:-secret}
+      - REDIS_HOST=cache
+      - CACHE_DRIVER=redis
+      - SESSION_DRIVER=redis
+    ports:
+      - "8000:8000"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.papa-app.rule=Host(`${APP_DOMAIN:-tusitio.com}`)"
+      - "traefik.http.routers.papa-app.entrypoints=websecure"
+      - "traefik.http.routers.papa-app.tls.certresolver=myresolver"
+      - "traefik.http.services.papa-app.loadbalancer.server.port=8000"
+    networks:
+      # - web-proxy
+      - app-network
+    depends_on:
+      - db
+      - cache
+
+  db:
+    image: postgres:18-alpine
+    container_name: lcp-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=${DB_DATABASE:-laravel}
+      - POSTGRES_USER=${DB_USERNAME:-laravel}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-secret}
+    volumes:
+      - postgres_data:/var/lib/postgresql/18/docker
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_DATABASE}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-network
+
+  cache:
+    image: redis:8.4-alpine
+    container_name: lcp-cache
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-network
+
+networks:
+  # web-proxy:
+  #   external: true
+  app-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
