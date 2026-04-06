@@ -3,6 +3,7 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Release;
+use Exception;
 use Flux\Flux;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -68,7 +69,7 @@ class Releases extends Component
     {
         $this->validate([
             'title' => 'required|string|max:255',
-            'slug' => 'nullable|string|max:255|unique:releases,slug,'.$this->editingReleaseId,
+            'slug' => 'nullable|string|max:255|unique:releases,slug,'.$this->editingReleaseId, // Todo: error al crear
             'coverFile' => 'nullable|image|max:10240',
             'release_date' => 'required|date',
             'smart_link_url' => 'nullable|string|url|max:255',
@@ -79,7 +80,7 @@ class Releases extends Component
 
         if ($this->coverFile) {
             if ($this->editingReleaseId && $this->existingCoverPath && ! filter_var($this->existingCoverPath, FILTER_VALIDATE_URL)) {
-                Storage::disk('public')->delete($this->existingCoverPath);
+                Storage::delete($this->existingCoverPath);
             }
 
             $coverPath = $this->coverFile->store('releases', 'public');
@@ -123,7 +124,7 @@ class Releases extends Component
         $release = Release::findOrFail($this->deletingReleaseId);
 
         if ($release->cover_path && ! filter_var($release->cover_path, FILTER_VALIDATE_URL)) {
-            Storage::disk('public')->delete($release->cover_path);
+            Storage::delete($release->cover_path);
         }
 
         $release->delete();

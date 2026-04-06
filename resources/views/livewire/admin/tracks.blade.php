@@ -15,9 +15,18 @@
     </div>
 
     <!-- Filtros y Búsqueda -->
-    <div class="flex items-center gap-4 bg-white dark:bg-brand-900/40 p-4 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
-        <div class="w-full max-w-md">
+    <div class="flex flex-col sm:flex-row items-center gap-4 bg-white dark:bg-brand-900/40 p-4 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
+        <div class="w-full sm:max-w-md">
             <flux:input wire:model.live.debounce.300ms="search" icon="magnifying-glass" placeholder="{{ __('Buscar por título de canción...') }}" class="w-full" clearable />
+        </div>
+
+        <div class="w-full sm:w-64">
+            <flux:select wire:model.live="release_id" placeholder="{{ __('Todos los lanzamientos') }}" clearable>
+                <flux:select.option value="">{{ __('Todos los lanzamientos') }}</flux:select.option>
+                @foreach($releases as $release)
+                    <flux:select.option value="{{ $release->id }}">{{ $release->title }}</flux:select.option>
+                @endforeach
+            </flux:select>
         </div>
     </div>
 
@@ -202,10 +211,10 @@
                 <div class="space-y-4">
                     <flux:field>
                         <flux:label>{{ __('Carátula (Opcional)') }}</flux:label>
-                        
+
                         <div class="mt-2 flex items-center justify-center w-full">
                             <label for="cover-upload" class="flex flex-col items-center justify-center w-full h-64 border-2 border-brand-300 border-dashed rounded-xl cursor-pointer bg-brand-50 hover:bg-brand-100 dark:border-brand-700 dark:bg-brand-900/50 dark:hover:bg-brand-800 transition-colors overflow-hidden relative group">
-                                
+
                                 {{-- Preview de imagen existente si no hay nueva subida --}}
                                 @if($existingCoverPath && !$coverFile && filter_var($existingCoverPath, FILTER_VALIDATE_URL))
                                     <div class="absolute inset-0 w-full h-full">

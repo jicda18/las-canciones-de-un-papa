@@ -23,10 +23,9 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(Factory $view): void
+    public function boot(): void
     {
         $this->configureDefaults();
-        $this->shareViewData($view);
     }
 
     /**
@@ -49,17 +48,5 @@ class AppServiceProvider extends ServiceProvider
                 ->uncompromised()
             : null,
         );
-    }
-
-    /**
-     * Share global view data for footer and other components.
-     */
-    protected function shareViewData(Factory $view): void
-    {
-        $footerStores = Store::orderBy('position')->limit(4)->get();
-
-        $view->share([
-            'footerStores' => $footerStores,
-        ]);
     }
 }

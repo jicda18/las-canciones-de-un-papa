@@ -80,7 +80,7 @@ class Tracks extends Component
 
         if ($this->coverFile) {
             if ($this->editingTrackId && $this->existingCoverPath && ! filter_var($this->existingCoverPath, FILTER_VALIDATE_URL)) {
-                Storage::disk('public')->delete($this->existingCoverPath);
+                Storage::delete($this->existingCoverPath);
             }
 
             $coverPath = $this->coverFile->store('tracks', 'public');
@@ -132,7 +132,7 @@ class Tracks extends Component
         $track = Track::findOrFail($this->deletingTrackId);
 
         if ($track->cover_path && ! filter_var($track->cover_path, FILTER_VALIDATE_URL)) {
-            Storage::disk('public')->delete($track->cover_path);
+            Storage::delete($track->cover_path);
         }
 
         $track->delete();
@@ -181,11 +181,21 @@ class Tracks extends Component
         );
 
         $tracks = Track::query()
+            ->select('tracks.*')
+            ->leftJoin('releases', 'tracks.release_id', '=', 'releases.id')
             ->with('release')
             ->when($this->search, function ($query) use ($search) {
-                $query->whereRaw("TRANSLATE(LOWER(title), 'áéíóúüñÁÉÍÓÚÜÑ', 'aeiouunAEIOUUN') ILIKE ?", ['%'.$search.'%']);
+                $query->where(function ($q) use ($search) {
+                    $q->whereRaw("TRANSLATE(LOWER(tracks.title), 'áéíóúüñÁÉÍÓÚÜÑ', 'aeiouunAEIOUUN') ILIKE ?", ['%'.$search.'%'])
+                      ->orWhereRaw("TRANSLATE(LOWER(releases.title), 'áéíóúüñÁÉÍÓÚÜÑ', 'aeiouunAEIOUUN') ILIKE ?", ['%'.$search.'%']);
+                });
             })
-            ->orderByDesc('id')
+            ->when($this->release_id, function ($query) {
+                $query->where('tracks.release_id', $this->release_id);
+            })
+            ->orderByDesc('releases.release_date')
+            ->orderBy('tracks.position', 'asc')
+            ->orderByDesc('tracks.id')
             ->paginate(10);
 
         return view('livewire.admin.tracks', [

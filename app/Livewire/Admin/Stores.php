@@ -64,7 +64,7 @@ class Stores extends Component
 
         if ($this->logoFile) {
             if ($this->editingStoreId && $this->existingLogoPath && ! filter_var($this->existingLogoPath, FILTER_VALIDATE_URL)) {
-                Storage::disk('public')->delete($this->existingLogoPath);
+                Storage::delete($this->existingLogoPath);
             }
 
             $logoPath = $this->logoFile->store('stores', 'public');
@@ -102,7 +102,7 @@ class Stores extends Component
         $store = Store::findOrFail($this->deletingStoreId);
 
         if ($store->logo_path && ! filter_var($store->logo_path, FILTER_VALIDATE_URL)) {
-            Storage::disk('public')->delete($store->logo_path);
+            Storage::delete($store->logo_path);
         }
 
         $store->delete();
