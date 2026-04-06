@@ -21,13 +21,13 @@ services:
       - "8000:8000"
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.papa-app.rule=Host(`${APP_DOMAIN:-tusitio.com}`)"
-      - "traefik.http.routers.papa-app.entrypoints=websecure"
-      - "traefik.http.routers.papa-app.tls.certresolver=myresolver"
-      - "traefik.http.services.papa-app.loadbalancer.server.port=8000"
+      - "traefik.http.routers.lcp-app.rule=Host(`${APP_DOMAIN:-lascancionesdeunpapa.com}`)"
+      - "traefik.http.routers.lcp-app.entrypoints=websecure"
+      - "traefik.http.routers.lcp-app.tls.certresolver=myresolver"
+      - "traefik.http.services.lcp-app.loadbalancer.server.port=8000"
     networks:
-      # - web-proxy
       - app-network
+      - web-proxy
     depends_on:
       - db
       - cache
@@ -67,8 +67,8 @@ services:
       - app-network
 
 networks:
-  # web-proxy:
-  #   external: true
+  web-proxy:
+    external: true
   app-network:
     driver: bridge
 

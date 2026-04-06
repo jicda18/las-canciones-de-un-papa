@@ -1,0 +1,16 @@
+COMPOSE = docker compose -f docker-compose-prod.yml
+WEB_PROXY_NETWORK = web-proxy
+
+ensure-network:
+	@if ! docker network inspect $(WEB_PROXY_NETWORK) >/dev/null 2>&1; then \
+		echo "Creating network $(WEB_PROXY_NETWORK)"; \
+		docker network create $(WEB_PROXY_NETWORK); \
+	else \
+		echo "The network $(WEB_PROXY_NETWORK) is already exists"; \
+	fi
+
+up: down ensure-network
+    $(COMPOSE) up -d --build
+
+down:
+	$(COMPOSE) down
