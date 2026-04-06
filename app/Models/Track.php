@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Cache;
 
 #[Fillable(['release_id', 'title', 'slug', 'cover_path', 'duration', 'description', 'position'])]
 class Track extends Model
@@ -48,5 +49,16 @@ class Track extends Model
     public function links(): MorphMany
     {
         return $this->morphMany(Link::class, 'linkable');
+    }
+
+    protected static function booted(): void
+    {
+        static::saved(function () {
+            \App\Actions\ClearPublicCache::flush(['public', 'tracks']);
+        });
+
+        static::deleted(function () {
+            \App\Actions\ClearPublicCache::flush(['public', 'tracks']);
+        });
     }
 }

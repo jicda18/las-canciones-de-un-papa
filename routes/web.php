@@ -7,16 +7,19 @@ use App\Livewire\Admin\Stores;
 use App\Livewire\Admin\Tracks;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome')->name('home');
-Route::view('releases', 'releases')->name('releases');
-Route::get('releases/{slug}', [ReleaseController::class, 'show'])->name('releases.show');
-Route::view('tracks', 'tracks')->name('tracks');
-Route::get('tracks/{slug}', [ReleaseController::class, 'showTrack'])->where('slug', '.*')->name('tracks.show');
+// Public routes cached by `CacheResponse` middleware
+Route::middleware([\App\Http\Middleware\CacheResponse::class])->group(function () {
+    Route::view('/', 'welcome')->name('home');
+    Route::view('releases', 'releases')->name('releases');
+    Route::get('releases/{slug}', [ReleaseController::class, 'show'])->name('releases.show');
+    Route::view('tracks', 'tracks')->name('tracks');
+    Route::get('tracks/{slug}', [ReleaseController::class, 'showTrack'])->where('slug', '.*')->name('tracks.show');
 
-Route::get('sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
+    Route::get('sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
 
-Route::view('privacidad', 'pages.privacy')->name('privacy');
-Route::view('terminos', 'pages.terms')->name('terms');
+    Route::view('privacidad', 'pages.privacy')->name('privacy');
+    Route::view('terminos', 'pages.terms')->name('terms');
+});
 
 Route::prefix('admin')->middleware(['auth', 'verified'])->group(function () {
     Route::view('/', 'dashboard')->name('dashboard');

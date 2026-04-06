@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Cache;
 
 #[Fillable(['title', 'slug', 'cover_path', 'release_date', 'smart_link_url', 'description'])]
 class Release extends Model
@@ -82,5 +83,16 @@ class Release extends Model
     public function links(): MorphMany
     {
         return $this->morphMany(Link::class, 'linkable');
+    }
+
+    protected static function booted(): void
+    {
+        static::saved(function () {
+            \App\Actions\ClearPublicCache::flush(['public', 'releases']);
+        });
+
+        static::deleted(function () {
+            \App\Actions\ClearPublicCache::flush(['public', 'releases']);
+        });
     }
 }
