@@ -10,7 +10,7 @@ ensure-network:
 	fi
 
 up: down ensure-network
-    $(COMPOSE) up -d --build
+	$(COMPOSE) up -d --build
 
 down:
 	$(COMPOSE) down
