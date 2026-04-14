@@ -6,7 +6,7 @@ ensure-network:
 		echo "Creating network $(WEB_PROXY_NETWORK)"; \
 		docker network create $(WEB_PROXY_NETWORK); \
 	else \
-		echo "The network $(WEB_PROXY_NETWORK) is already exists"; \
+		echo "The network $(WEB_PROXY_NETWORK) already exists"; \
 	fi
 
 up: down ensure-network
